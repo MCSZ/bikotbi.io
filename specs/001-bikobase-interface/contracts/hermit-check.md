@@ -7,7 +7,7 @@ run). Runs on `ubuntu-latest`. Required status check for merging into `main`.
 
 | Job | Steps | Fails when |
 |---|---|---|
-| `tests` | set up Node 22 → `node --test bikobase/_dev/tests/` | any test fails |
+| `tests` | matrix over Node 22 (minimum) and the current Node release → `node --test bikobase/_dev/tests/` | any test fails on either version |
 | `hermit` (needs `tests`) | set up Java 17 → download pinned ROBOT jar, verify SHA-256 (cached) → `node bikobase/_dev/ci/site-results.mjs` → `node bikobase/_dev/ci/query-ontology.mjs` → `bikobase/_dev/ci/hermit.sh` → `node bikobase/_dev/ci/compare.mjs` | HermiT finds the ontology inconsistent; any unlisted difference |
 | `a11y` (needs `tests`) | serve `bikobase/` locally → axe-core in headless browser on each Release 1 view at desktop and 375 px widths | any WCAG 2.1 A/AA violation |
 

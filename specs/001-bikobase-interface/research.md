@@ -167,7 +167,8 @@ publishing tests under `bikobase/tests/` (harmless, but clutters the public site
 
 ## R9. Test runner and accessibility checks
 
-**Decision**: Core tests use Node's built-in test runner (`node --test`, Node 22 LTS) with no
+**Decision**: Core tests use Node's built-in test runner (`node --test`, Node 22 or newer;
+only features available in Node 22 are used, and CI runs Node 22 and the current release) with no
 npm packages, so they run offline. View code is written as pure functions that return
 data or HTML strings, so views can be tested in Node without a browser. Automated WCAG checks
 (SC-006) run in a separate CI job using axe-core in a headless browser, installed from npm

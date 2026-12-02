@@ -21,7 +21,8 @@ derivation tracking added and guessed field names removed. Details in [research.
 ## Technical Context
 
 **Language/Version**: HTML5, CSS3, JavaScript (ES2022, native modules and Web Workers); no
-framework, no build step. Node 22 LTS for tests and CI scripts.
+framework, no build step. Node 22 or newer for tests and CI scripts (the project lead runs
+Node 26 locally; CI tests on Node 22, the minimum, and on the current Node release).
 
 **Primary Dependencies**: none at runtime in Release 1. Self-hosted fonts (Montserrat,
 Roboto). Release 2 adds Cytoscape.js, vendored. CI only: ROBOT (pinned release, includes
@@ -113,8 +114,9 @@ bikobase/
 │   ├── csv.js                 # CSV export (contracts/csv-export.md)
 │   ├── worker.js              # load + parse + reason off the main thread
 │   ├── app.js                 # routing, rendering, events
-│   └── views/                 # pure render functions: home, results, study, term, about,
-│                              #   cite, contact, messages (loading/error/empty)
+│   └── views/                 # pure render functions: chrome (header/footer), home, cq,
+│                              #   results, study, term, about, cite, contact,
+│                              #   messages (loading/error/empty/stale address)
 ├── queries/
 │   └── definitions.json       # UC/CQ definitions (single source for site and CI)
 ├── data/
@@ -123,8 +125,12 @@ bikobase/
 │   └── README.md              # what the file is, how to replace it
 ├── vendor/                    # empty in Release 1; Cytoscape.js in Release 2
 └── _dev/                      # not published (Jekyll skips "_" folders)
+    ├── README.md
     ├── tests/
+    │   ├── helpers.mjs        # load fixtures/snapshot with the site's own modules
     │   ├── fixtures/          # tiny hand-written ontologies, one per reasoning rule
+    │   ├── redirects.test.mjs
+    │   ├── links.test.mjs
     │   ├── turtle.test.mjs
     │   ├── reasoner.test.mjs
     │   ├── explain.test.mjs

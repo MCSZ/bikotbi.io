@@ -3,8 +3,8 @@
 ## Prerequisites
 
 - Python 3 (any local static server works; Python's is used here).
-- Node 22 LTS for tests (not currently installed on the project lead's Mac:
-  `brew install node@22`).
+- Node 22 or newer for tests (the project lead's Mac has Node 26). Check with
+  `node --version`.
 - Optional, for the HermiT check locally: Java 17+ and the ROBOT jar (see
   [contracts/hermit-check.md](contracts/hermit-check.md)).
 
