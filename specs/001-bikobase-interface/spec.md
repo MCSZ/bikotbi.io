@@ -53,9 +53,11 @@ Protégé/HermiT on the same snapshot.
    "not classified".
 3. **Given** CQ2 is expanded, **When** the answer appears, **Then** it lists the behavioral
    assessments that BIKO infers measure motor function and those that measure memory function.
-4. **Given** CQ3 is expanded, **When** the answer appears, **Then** models are shown side by
-   side across skull biomechanics and spatial damage, so a user can see which models share
-   which features.
+4. **Given** CQ3 is expanded, **When** the answer appears, **Then** it shows a table with one
+   row per model and columns for skull integrity, damage pattern and biomechanical mechanism;
+   each cell holds the inferred value or "not classified"; and rows are ordered so models
+   with the same feature combination sit together under a group label naming that
+   combination.
 5. **Given** any answer, **When** the user clicks a model, test or term in it, **Then** the
    results view opens with the studies for that item, and its address reproduces the list.
 6. **Given** the UC1 card "closed-head diffuse studies with memory assessments", **When** the
@@ -82,6 +84,10 @@ check the table, the CSV and the reloaded shared address against the expected re
 
 1. **Given** the home page, **When** the user submits a search, **Then** the results view opens
    and its address contains the query.
+1a. **Given** a search for a synonym of a BIKO term (for example a synonym of "closed head
+   injury model"), **When** the results load, **Then** they include every study asserted or
+   inferred to fall under that term or its subterms, plus text matches, and each row shows
+   whether it matched as asserted, inferred or by text.
 2. **Given** a results view, **When** it loads, **Then** the study table shows citation, model,
    skull integrity, damage pattern, species and functions measured for each study, and the
    filters stay hidden until the user selects **Refine**.
@@ -150,7 +156,7 @@ the licence and the data download; open both old addresses.
 
 ---
 
-### User Story 5 - Explore connections in a network view (Priority: P3)
+### User Story 5 - Explore connections in a network view (Priority: P3, Release 2)
 
 A researcher opens the network view for "closed head injury model" and sees an interactive
 graph connecting it to models, assessments, functions and studies, with counts where available.
@@ -176,7 +182,7 @@ node and edge, and every count, matches the data.
 
 ---
 
-### User Story 6 - Run an advanced DL query (Priority: P3)
+### User Story 6 - Run an advanced DL query (Priority: P3, Release 2)
 
 An ontology expert types a Protégé-style class expression, such as
 `'closed head injury model' and 'diffuse brain injury model'`, and sees the matching classes
@@ -219,6 +225,9 @@ Protégé's DL Query tab on the same snapshot.
   `hasArticleWeight_min_gram` holds a larger value than `hasArticleWeight_max_gram` because the
   two property labels are swapped. The project lead will correct the labels in Protégé; the
   site applies no workaround.)
+- **Search matches several terms**: if the search words match more than one BIKO term (by
+  label or synonym), the results list the matching terms and include studies for all of them;
+  the user can narrow to one term with **Refine**.
 - **Same PMID, several studies**: several study records can share one paper; each is shown as
   its own row with the shared citation.
 - **Broken or old shared link**: a link naming a term, filter or query that no longer exists
@@ -242,6 +251,22 @@ Protégé's DL Query tab on the same snapshot.
   to https://scicrunch.org/precise-tbi/about/model-catalog, and cite RRID:SCR_024626.
 - Q: How are the swapped min/max weight labels handled? → A: The project lead fixes them in
   Protégé; the site keeps showing values exactly as recorded.
+- Q: Should the first release include all six user stories? → A: No. Release 1 delivers
+  User Stories 1–4; the network view (Story 5) and DL query (Story 6) follow in Release 2.
+- Q: How are the expected HermiT results for the tests produced? → A: Automatically: on every
+  pull request, an automated check classifies the data snapshot with HermiT and compares its
+  results with the site's.
+- Q: Which studies does a search for a term return? → A: Concept match plus text match. If the
+  search words match a BIKO term's label or any of its synonyms, every study asserted or
+  inferred to fall under that term or its subterms is listed, together with studies whose
+  recorded metadata matches the words as text; each row shows how it matched.
+- Q: What does the CQ3 answer look like? → A: A table with one row per model and columns for
+  skull integrity, damage pattern and biomechanical mechanism (inferred value or "not
+  classified"), ordered so models sharing the same feature combination sit together under a
+  group label.
+- Q: How do people reach the project from the Contact link? → A: Through the repository's
+  GitHub issues (https://github.com/MCSZ/bikotbi.io/issues), plus a note that the
+  corresponding author is listed in the BIKO-TBI paper; no personal email is published.
 
 ## Requirements *(mandatory)*
 
@@ -253,6 +278,12 @@ Protégé's DL Query tab on the same snapshot.
   case cards and the competency questions CQ1–CQ3.
 - **FR-002**: The search bar MUST search both studies and ontology terms (labels, synonyms and
   identifiers, including PMIDs and IRIs).
+- **FR-002a**: When the search words match a BIKO term's label or any of its synonyms, the
+  results MUST list every study asserted or inferred to fall under that term or any of its
+  subterms, plus every study whose recorded metadata contains the words as text. Each study
+  row MUST show how it matched: "asserted", "inferred" (with its explanation available in the
+  study panel) or "text match". A study matching in several ways is listed once, showing all
+  the ways it matched.
 - **FR-003**: Each use case card MUST show the number of studies that meet it, computed from
   the data.
 - **FR-004**: Each competency question MUST expand on demand to show its answer, derived from
@@ -260,12 +291,20 @@ Protégé's DL Query tab on the same snapshot.
   - CQ1: models classified by skull integrity (open/closed) and spatial damage pattern
     (focal/diffuse);
   - CQ2: behavioral assessments that measure motor function or memory function;
-  - CQ3: models compared across multiple injury features, at least skull biomechanical
-    mechanism and spatial damage.
+  - CQ3: a model-by-feature table with one row per model and columns for skull integrity,
+    damage pattern and biomechanical mechanism (as BIKO defines them), each cell holding the
+    inferred value or "not classified". Rows MUST be ordered so models with identical feature
+    combinations sit together under a group label naming the combination. The table MUST NOT
+    show similarity scores or rankings that BIKO does not assert, and MUST be exportable as
+    CSV.
 - **FR-005**: Every model, test or term in an answer MUST be clickable and open the studies
   for it.
 - **FR-006**: About, How to cite and Contact MUST be reachable from the header or footer, not
   as home-page cards.
+- **FR-006a**: Contact MUST direct people to the repository's GitHub issues
+  (https://github.com/MCSZ/bikotbi.io/issues) for questions and data-error reports, and note
+  that the corresponding author is listed in the BIKO-TBI paper. The site MUST NOT publish a
+  personal email address or other personal contact details.
 
 **Use cases**
 
@@ -300,7 +339,7 @@ Protégé's DL Query tab on the same snapshot.
 - **FR-015**: Terms on a term page MUST link to their own pages, and the study count MUST open
   those studies.
 
-**Network view**
+**Network view** *(Release 2)*
 
 - **FR-016**: The site MUST offer its own interactive network view of how terms, models,
   assessments, functions and studies connect, with counts where available, in which clicking
@@ -309,7 +348,7 @@ Protégé's DL Query tab on the same snapshot.
 - **FR-017**: Everything in the network view MUST also be available in a non-graphical form
   for keyboard and screen-reader users.
 
-**Advanced**
+**Advanced** *(Release 2)*
 
 - **FR-018**: A DL query tab MUST accept Protégé-style Manchester-syntax class expressions and
   show matching classes and studies.
@@ -327,8 +366,8 @@ Protégé's DL Query tab on the same snapshot.
 
 **Openness, citation and identity**
 
-- **FR-023**: Every query result (search, filters, CQ answer, use case, term page, network
-  view, DL query) MUST have an address that reproduces it when shared.
+- **FR-023**: Every query result (search, filters, CQ answer, use case, term page, and in
+  Release 2 the network view and DL query) MUST have an address that reproduces it when shared.
 - **FR-024**: Every page MUST show the BIKO and BIKObase versions, read from the data files,
   and link to the How to cite note.
 - **FR-025**: The site MUST offer a download of the exact data files it uses.
@@ -353,6 +392,16 @@ Protégé's DL Query tab on the same snapshot.
   by keyboard.
 - **FR-034**: Every reasoning rule, use case and competency question MUST have automated tests
   against a fixed snapshot of the data, with expected results taken from Protégé/HermiT.
+  The expected results MUST be produced automatically, not by hand: on every pull request, an
+  automated check classifies the snapshot with the HermiT reasoner and compares, for every
+  study and model, the inferred skull integrity, damage pattern and functions measured, and
+  the answer and count of every use case and competency question, with the site's results.
+  Any mismatch not listed as a known difference on the About page fails the check and blocks
+  the merge (this is the constitution's "Protégé count check").
+- **FR-035**: Release 1 MUST deliver User Stories 1–4 (FR-001 to FR-015 and FR-020 to FR-034)
+  and replace the old `bikobase/` pages. Release 2 adds the network view (FR-016, FR-017) and
+  the DL query (FR-018, FR-019). Release 1 MUST NOT show links or placeholders for Release 2
+  features.
 
 ### Key Entities
 
@@ -387,8 +436,8 @@ Protégé's DL Query tab on the same snapshot.
 - **SC-004**: On a typical laptop and broadband connection, the home view with use case counts
   is usable within 10 seconds of first opening, and later searches and filter changes update
   within 1 second.
-- **SC-005**: 100% of shared addresses tested (search, filters, CQ, use case, term, network, DL
-  query) reproduce the same results in a fresh browser.
+- **SC-005**: 100% of shared addresses tested (search, filters, CQ, use case, term; network and
+  DL query from Release 2) reproduce the same results in a fresh browser.
 - **SC-006**: An automated accessibility check reports 0 WCAG 2.1 AA violations on every view,
   and every task in User Stories 1–4 can be completed by keyboard alone and on a 375-pixel-wide
   screen.
@@ -410,9 +459,13 @@ Protégé's DL Query tab on the same snapshot.
   class definitions (closed/open head, focal/diffuse, function measured), as in the prototype.
 - "Key axioms" on a term page means its asserted superclasses, equivalent-class definitions
   and property restrictions.
-- How to cite and Contact content will be supplied by the project lead; until then the pages
-  exist with the information available, without invented text.
+- The How to cite text (paper reference and data citation) will be supplied by the project
+  lead; until then the note shows only what is known (site name, versions, licence), without
+  invented text.
 - A study's PubMed link is built from its recorded PMID and its DOI link from its recorded DOI.
 - The site is in English only, has no user accounts, and does not allow editing data
   (out of scope).
 - Users have a current desktop or mobile browser; the full data loads into the browser.
+- The automated HermiT check runs in the repository's continuous-integration workflows
+  (`.github/workflows/`, permitted by Principle IX); it is development tooling and is not
+  part of the published site.
