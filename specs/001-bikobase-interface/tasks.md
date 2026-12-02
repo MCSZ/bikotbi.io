@@ -38,13 +38,13 @@ and is never committed.
 
 **Purpose**: Folder structure, licences, fonts, frozen snapshot and the test harness
 
-- [ ] T001 Create the folder structure from plan.md: `bikobase/css/`, `bikobase/fonts/`, `bikobase/js/views/`, `bikobase/queries/`, `bikobase/vendor/` (with a `.gitkeep`), `bikobase/_dev/tests/fixtures/`, `bikobase/_dev/tests/snapshot/`, `bikobase/_dev/ci/queries/`
-- [ ] T002 [P] Add `bikobase/LICENSE` (MIT, site code) and `bikobase/data/LICENSE` (CC BY 4.0, data and content) per research R13
-- [ ] T003 [P] Write `bikobase/data/README.md`: what `bikobase.ttl` and `known-differences.json` contain, their licence, how to replace them (Principle I, spec FR-032), and when to run the snapshot workflow (quickstart.md "HermiT checks")
-- [ ] T004 [P] Add self-hosted Montserrat 700 and Roboto 400/700 WOFF2 files and their licence files (SIL OFL 1.1, Apache 2.0) to `bikobase/fonts/` per research R10
-- [ ] T005 [P] Create the frozen snapshot `bikobase/_dev/tests/snapshot/bikobase.ttl` as a byte-identical copy of the current `bikobase/data/bikobase.ttl` (research R7)
-- [ ] T006 [P] Create `bikobase/_dev/tests/helpers.mjs`: load a fixture or the frozen snapshot (never `bikobase/data/`), load `snapshot/expected-hermit.json`, and build graph + reasoner + index with the site's own modules
-- [ ] T007 [P] Add `bikobase/_dev/README.md`: `_dev/` is unpublished (Jekyll skips `_` folders); how to run `node --test bikobase/_dev/tests/` (Node 22+); snapshot and expected files are regenerated only by `bikobase-snapshot.yml`, never by hand
+- [X] T001 Create the folder structure from plan.md: `bikobase/css/`, `bikobase/fonts/`, `bikobase/js/views/`, `bikobase/queries/`, `bikobase/vendor/` (with a `.gitkeep`), `bikobase/_dev/tests/fixtures/`, `bikobase/_dev/tests/snapshot/`, `bikobase/_dev/ci/queries/`
+- [X] T002 [P] Add `bikobase/LICENSE` (MIT, site code) and `bikobase/data/LICENSE` (CC BY 4.0, data and content) per research R13
+- [X] T003 [P] Write `bikobase/data/README.md`: what `bikobase.ttl` and `known-differences.json` contain, their licence, how to replace them (Principle I, spec FR-032), and when to run the snapshot workflow (quickstart.md "HermiT checks")
+- [X] T004 [P] Add self-hosted Montserrat 700 and Roboto 400/700 WOFF2 files and their licence files (both SIL OFL 1.1) to `bikobase/fonts/` per research R10
+- [X] T005 [P] Create the frozen snapshot `bikobase/_dev/tests/snapshot/bikobase.ttl` as a byte-identical copy of the current `bikobase/data/bikobase.ttl` (research R7)
+- [X] T006 [P] Create `bikobase/_dev/tests/helpers.mjs`: load a fixture or the frozen snapshot (never `bikobase/data/`), load `snapshot/expected-hermit.json`, and build graph + reasoner + index with the site's own modules
+- [X] T007 [P] Add `bikobase/_dev/README.md`: `_dev/` is unpublished (Jekyll skips `_` folders); how to run `node --test bikobase/_dev/tests/` (Node 22+); snapshot and expected files are regenerated only by `bikobase-snapshot.yml`, never by hand
 
 ---
 

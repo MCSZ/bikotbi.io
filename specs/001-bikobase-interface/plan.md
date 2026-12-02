@@ -99,7 +99,7 @@ bikobase/
 ├── LICENSE                    # MIT (site code)
 ├── css/
 │   └── bikobase.css
-├── fonts/                     # Montserrat, Roboto WOFF2 + OFL/Apache licence files
+├── fonts/                     # Montserrat, Roboto WOFF2 (latin + latin-ext) + OFL licence files
 ├── js/
 │   ├── config.js              # key IRIs (study, model, closed/open, focal/diffuse,
 │   │                          #   memory, motor, nervous-system function…); no display-name guesses

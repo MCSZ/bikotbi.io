@@ -164,3 +164,11 @@ cython_debug/
 .venv/
 .DS_Store
 private/
+
+# Added for the BIKObase interface (Spec Kit implement, 2026-12-02)
+node_modules/
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/

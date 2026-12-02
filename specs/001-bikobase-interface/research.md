@@ -216,7 +216,7 @@ jsdom does not compute colour contrast reliably).
 ## R10. Fonts, styling and libraries
 
 **Decision**: Self-host Montserrat (700) and Roboto (400, 700) as WOFF2 in
-`bikobase/fonts/` with their licence files (SIL OFL 1.1 and Apache 2.0). Keep `#0056b3` as
+`bikobase/fonts/` with their licence files (both SIL OFL 1.1; Roboto is OFL in current Google Fonts releases). Keep `#0056b3` as
 the primary colour: on white it has a contrast ratio of about 7.0:1, which passes WCAG AA for
 text of any size. The prototype's category colours (closed, open, focal, diffuse) are kept and
 re-checked by the accessibility job. No third-party JavaScript in Release 1. Release 2's
