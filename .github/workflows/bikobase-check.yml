@@ -1,0 +1,69 @@
+# BIKObase pull-request gate (contracts/hermit-check.md, constitution "Development Workflow").
+# Set these jobs as required status checks for main in the repository's branch protection.
+name: bikobase-check
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  ROBOT_VERSION: v1.9.11
+  ROBOT_SHA256: 53cd275c8e4c0dad1fc2c1c34174876795cd7d6b6926e1444adcbb0cb3c7ab26
+
+jobs:
+  tests:
+    name: tests (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22', 'current']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Node tests (offline, frozen snapshot)
+        run: node --test "bikobase/_dev/tests/**/*.test.mjs"
+
+  hermit:
+    name: hermit (site vs HermiT on the live data)
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Cache ROBOT
+        uses: actions/cache@v4
+        with:
+          path: ~/.robot
+          key: robot-${{ env.ROBOT_VERSION }}-${{ env.ROBOT_SHA256 }}
+      - name: Site results
+        run: node bikobase/_dev/ci/site-results.mjs --data bikobase/data/bikobase.ttl --out "$RUNNER_TEMP/site-results.json"
+      - name: HermiT results
+        run: bikobase/_dev/ci/hermit.sh bikobase/data/bikobase.ttl "$RUNNER_TEMP/hermit-results.json"
+      - name: Compare
+        run: node bikobase/_dev/ci/compare.mjs --site "$RUNNER_TEMP/site-results.json" --hermit "$RUNNER_TEMP/hermit-results.json" --known bikobase/data/known-differences.json --out "$RUNNER_TEMP/diff.md"
+      - name: Report
+        if: always()
+        run: test -f "$RUNNER_TEMP/diff.md" && cat "$RUNNER_TEMP/diff.md" >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hermit-comparison
+          path: |
+            ${{ runner.temp }}/site-results.json
+            ${{ runner.temp }}/hermit-results.json
+            ${{ runner.temp }}/diff.md
+          if-no-files-found: ignore
+
+  # The accessibility job (axe-core at desktop and 375 px) is added by tasks.md T072.

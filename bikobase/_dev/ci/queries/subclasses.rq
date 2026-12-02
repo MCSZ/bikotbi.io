@@ -1,0 +1,6 @@
+# Every named subclass pair (direct and indirect) in ROBOT's reasoned output.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?sub ?super WHERE {
+  ?sub rdfs:subClassOf ?super .
+  FILTER(isIRI(?sub) && isIRI(?super))
+}

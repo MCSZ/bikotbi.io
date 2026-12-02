@@ -1,55 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Brain Injury Knowledge Ontology KnowledgeBase (BIKObase)</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIKObase: Brain Injury Knowledge Ontology knowledgebase</title>
+  <meta name="description" content="Search the BIKO-TBI ontology and the BIKObase knowledgebase of curated preclinical traumatic brain injury studies.">
+  <link rel="stylesheet" href="css/bikobase.css">
+  <script type="module" src="js/app.js"></script>
 </head>
 <body>
-    <header>
-        <h1 class="title">BIKObase</h1>
-        <p class="description">A comprehensive resource for exploring traumatic brain injury paper metadata.</p>
-    </header>
-
-    <main>
-        <section class="search-section">
-            <input type="text" id="search-bar" placeholder="Search by TBI related terms or PMID">
-            <button id="search-button">Search</button>
-            <span id="help-icon" title="Search for terms or papers via PMID">?</span>
-        </section>
-
-        <section class="cards-section">
-            <div class="card">
-                <h2>About BIKObase</h2>
-                <p>Learn more about the development of BIKObase.</p>
-                <a href="https://mcsz.github.io/bikotbi.io/bikobase/about.html" class="card-link">Learn More</a>
-            </div>
-            <div class="card">
-                <h2>Explore Resources</h2>
-                <p>Find tools and resources for TBI research.</p>
-                <a href="https://mcsz.github.io/bikotbi.io/bikobase/resources.html" class="card-link">Explore</a>
-            </div>
-            <div class="card">
-                <h2>Contact Us</h2>
-                <p>Reach out for more information or support.</p>
-                <a href="https://mcsz.github.io/bikotbi.io/bikobase/contact.html" class="card-link">Contact</a>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <p>&copy; 2025 BIKObase. All rights reserved.</p>
-    </footer>
-
-    <script>
-        document.getElementById('search-button').onclick = function () {
-            const searchQuery = document.getElementById('search-bar').value.trim();
-            if (searchQuery) {
-                window.location.href = `search.html?q=${encodeURIComponent(searchQuery)}`;
-            }
-        };
-    </script>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <a class="site-title" href="./">BIKObase</a>
+    <p class="site-tagline">The BIKO-TBI ontology and a knowledgebase of curated preclinical TBI studies</p>
+  </header>
+  <main id="main" tabindex="-1">
+    <noscript>
+      <div class="message message--error">
+        <h2>BIKObase needs JavaScript</h2>
+        <p>BIKObase reads and reasons over the BIKO-TBI data in your browser, which needs JavaScript.
+          You can still download the data: <a href="data/bikobase.ttl">bikobase.ttl</a> (CC BY 4.0).</p>
+      </div>
+    </noscript>
+    <div id="status"></div>
+    <div id="view"></div>
+  </main>
+  <footer class="site-footer" id="site-footer"></footer>
+  <div id="announce" class="visually-hidden" role="status" aria-live="polite"></div>
 </body>
 </html>

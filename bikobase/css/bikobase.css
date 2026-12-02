@@ -1,0 +1,95 @@
+/* BIKObase styles. Visual identity: blue #0056b3, Montserrat (headings) and Roboto (text),
+ * self-hosted (spec FR-028). Colour pairs are chosen for WCAG 2.1 AA contrast (≥ 4.5:1). */
+
+@font-face { font-family: 'Montserrat'; font-weight: 700; font-style: normal; font-display: swap;
+  src: url('../fonts/montserrat-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Montserrat'; font-weight: 700; font-style: normal; font-display: swap;
+  src: url('../fonts/montserrat-latin-ext-700-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Roboto'; font-weight: 400; font-style: normal; font-display: swap;
+  src: url('../fonts/roboto-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Roboto'; font-weight: 400; font-style: normal; font-display: swap;
+  src: url('../fonts/roboto-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Roboto'; font-weight: 700; font-style: normal; font-display: swap;
+  src: url('../fonts/roboto-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Roboto'; font-weight: 700; font-style: normal; font-display: swap;
+  src: url('../fonts/roboto-latin-ext-700-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  --blue: #0056b3;          /* 7.0:1 on white */
+  --blue-dark: #003d80;
+  --blue-tint: #e8f1fb;     /* --blue on this: 6.1:1 */
+  --ink: #1d2733;           /* 15:1 on white */
+  --ink-2: #4a5866;         /* 7.2:1 on white */
+  --line: #c9d1da;
+  --bg: #f7f8fa;
+  --card: #ffffff;
+  /* category pairs: text on its background, each ≥ 4.5:1 */
+  --closed: #1f5c3f;   --closed-bg: #e3f2ea;
+  --open: #8a3f0e;     --open-bg: #fbeadf;
+  --diffuse: #503380;  --diffuse-bg: #eee8f8;
+  --focal: #0b4f7d;    --focal-bg: #e3eef7;
+  --warn: #6b5400;     --warn-bg: #fff4cc;
+  --error: #9b1c1c;    --error-bg: #fdecec;
+  --radius: 8px;
+  --focus: 3px solid #ffbf47;
+  --font-text: 'Roboto', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --font-head: 'Montserrat', 'Roboto', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 1rem/1.55 var(--font-text); color: var(--ink); background: var(--bg); }
+h1, h2, h3, .site-title { font-family: var(--font-head); font-weight: 700; color: var(--blue); line-height: 1.25; }
+a { color: var(--blue); text-underline-offset: 2px; }
+a:hover { color: var(--blue-dark); }
+:focus-visible { outline: var(--focus); outline-offset: 2px; }
+code { font: 0.9em/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #eef1f4; padding: 0.1em 0.3em; border-radius: 4px; overflow-wrap: anywhere; }
+
+.skip-link { position: absolute; left: 0.5rem; top: -3rem; background: var(--card); padding: 0.5rem 0.75rem; border-radius: var(--radius); z-index: 10; }
+.skip-link:focus { top: 0.5rem; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.site-header { padding: 1.25rem 1rem 0.75rem; text-align: center; }
+.site-title { font-size: 2.25rem; text-decoration: none; }
+.site-tagline { margin: 0.25rem auto 0; max-width: 40rem; color: var(--ink-2); }
+main { max-width: 72rem; margin: 0 auto; padding: 1rem; outline: none; }
+.site-footer { max-width: 72rem; margin: 2rem auto 0; padding: 1.5rem 1rem 2rem; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 0.9rem; }
+
+.status { display: flex; align-items: center; gap: 0.75rem; justify-content: center; padding: 2rem 1rem; color: var(--ink-2); }
+.status .file { font-family: ui-monospace, Menlo, monospace; }
+.spinner { width: 1.25rem; height: 1.25rem; border: 3px solid var(--blue-tint); border-top-color: var(--blue); border-radius: 50%; animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+
+.message { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--blue); border-radius: var(--radius); padding: 0.75rem 1rem; margin: 1rem 0; }
+.message--warning { border-left-color: var(--warn); background: var(--warn-bg); color: var(--warn); }
+.message--error { border-left-color: var(--error); background: var(--error-bg); color: var(--error); }
+.message h2 { color: inherit; font-size: 1.15rem; margin: 0 0 0.5rem; }
+
+/* inferred-value tags */
+.tag { display: inline-block; padding: 0.05rem 0.5rem; border-radius: 999px; font-size: 0.85rem; font-weight: 700; }
+.tag--closed { color: var(--closed); background: var(--closed-bg); }
+.tag--open { color: var(--open); background: var(--open-bg); }
+.tag--diffuse { color: var(--diffuse); background: var(--diffuse-bg); }
+.tag--focal { color: var(--focal); background: var(--focal-bg); }
+.tag--none { color: var(--ink-2); background: #eef1f4; font-weight: 400; }
+.tag--conflict { color: var(--warn); background: var(--warn-bg); }
+
+/* "differs from HermiT" marker (FR-022) */
+.hermit-diff { display: inline-block; margin-left: 0.35rem; padding: 0 0.4rem; border: 1px solid var(--warn); border-radius: 4px; color: var(--warn); background: var(--warn-bg); font-size: 0.8rem; text-decoration: none; }
+
+button, .button { font: inherit; font-weight: 700; color: #fff; background: var(--blue); border: 2px solid var(--blue); border-radius: var(--radius); padding: 0.5rem 1rem; cursor: pointer; text-decoration: none; display: inline-block; }
+button:hover, .button:hover { background: var(--blue-dark); border-color: var(--blue-dark); color: #fff; }
+.button--secondary { color: var(--blue); background: var(--card); }
+.button--secondary:hover { color: var(--blue-dark); background: var(--blue-tint); }
+
+@media (max-width: 375px), (max-width: 30rem) {
+  .site-title { font-size: 1.75rem; }
+  main { padding: 0.75rem; }
+}

@@ -157,6 +157,9 @@ bikobase/
         ├── query-ontology.mjs # definitions.json → OWL query classes
         ├── hermit.sh          # downloads pinned ROBOT, reasons, runs SPARQL (any input file;
         │                      #   --all-entailments for fixtures)
+        ├── hermit-results.mjs # ROBOT/HermiT TSV output → comparison shape (same config as the site)
+        ├── entailments.mjs    # named subclass/type entailments, site and HermiT (fixtures)
+        ├── snapshot-summary.mjs # pull-request body for the snapshot workflow
         ├── queries/*.rq       # SPARQL used on HermiT output
         └── compare.mjs        # site vs. HermiT, honours data/known-differences.json
 

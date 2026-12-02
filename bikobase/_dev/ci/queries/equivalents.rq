@@ -1,0 +1,6 @@
+# Every pair of named equivalent classes in ROBOT's reasoned output.
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT DISTINCT ?a ?b WHERE {
+  ?a owl:equivalentClass ?b .
+  FILTER(isIRI(?a) && isIRI(?b))
+}

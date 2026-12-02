@@ -1,0 +1,6 @@
+# Named subclasses (direct and indirect) of one class; ROOT is replaced by hermit.sh.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?sub WHERE {
+  ?sub rdfs:subClassOf <ROOT> .
+  FILTER(isIRI(?sub))
+}

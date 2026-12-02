@@ -1,0 +1,8 @@
+# Every named class of every named individual (direct and indirect) in ROBOT's reasoned output.
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT DISTINCT ?individual ?class WHERE {
+  ?individual rdf:type owl:NamedIndividual .
+  ?individual rdf:type ?class .
+  FILTER(isIRI(?individual) && isIRI(?class) && ?class != owl:NamedIndividual)
+}

@@ -89,26 +89,32 @@ export function importSite(relPath) {
 }
 
 /**
- * Parse, classify and index Turtle text with the site's own modules.
- * The module interfaces are fixed in Phase 2 (tasks.md T016–T021):
- *   turtle.js   exports parseTurtle(text, opts) -> triples
+ * Parse, classify and index Turtle text with the site's own modules, exactly as the Web Worker
+ * does (bikobase/js/worker.js): use-case query classes are registered before classification.
+ *   turtle.js   exports parseTurtle(text, opts) -> { triples, prefixes, base }
  *   reasoner.js exports Graph, Reasoner
- *   kb-index.js exports buildIndex({ graph, reasoner, config }) -> index
- *   config.js   exports CONFIG
+ *   kb-index.js exports buildIndex({ graph, reasoner, config, files }) -> index
+ *   queries.js  exports prepareQueries, answerQueries
+ * Pass { definitions } to use other query definitions (default: bikobase/queries/definitions.json).
  */
-export async function buildPipeline(ttlText) {
-  const [{ parseTurtle }, { Graph, Reasoner }, { buildIndex }, { CONFIG }] = await Promise.all([
+export async function buildPipeline(ttlText, { definitions } = {}) {
+  const [{ parseTurtle }, { Graph, Reasoner }, { buildIndex }, { CONFIG }, queries] = await Promise.all([
     importSite('turtle.js'),
     importSite('reasoner.js'),
     importSite('kb-index.js'),
     importSite('config.js'),
+    importSite('queries.js'),
   ]);
-  const triples = parseTurtle(ttlText);
+  const defs = definitions ?? JSON.parse(await readFile(PATHS.definitions, 'utf8'));
+  const { triples } = parseTurtle(ttlText);
   const graph = new Graph(triples);
   const reasoner = new Reasoner(graph);
+  queries.prepareQueries(reasoner, defs);
   reasoner.saturate();
   const index = buildIndex({ graph, reasoner, config: CONFIG });
-  return { triples, graph, reasoner, index };
+  const answers = queries.answerQueries({ reasoner, index, definitions: defs, config: CONFIG });
+  index.useCases = Object.keys(answers.useCases);
+  return { triples, graph, reasoner, index, answers, definitions: defs };
 }
 
 /** buildPipeline on the frozen snapshot. */

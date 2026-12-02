@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "useCases": [
+    {
+      "id": "uc1",
+      "title": "Closed-head studies with memory assessments",
+      "description": "Studies whose injury model BIKO infers to be closed-head and that include an assessment BIKO infers to measure memory.",
+      "expression": "BIKO_01010 and BIKO_01191 some BIKO_00783 and BIKO_01192 some (BIKO_000019 some BIKO_00543)"
+    },
+    {
+      "id": "uc1b",
+      "title": "Closed-head diffuse studies with memory assessments",
+      "description": "Studies whose injury model BIKO infers to be both closed-head and diffuse, and that include an assessment BIKO infers to measure memory.",
+      "expression": "BIKO_01010 and BIKO_01191 some (BIKO_00783 and BIKO_01102) and BIKO_01192 some (BIKO_000019 some BIKO_00543)"
+    }
+  ],
+  "uc2": {
+    "id": "uc2",
+    "title": "Combine study dimensions and injury parameters",
+    "description": "Filter studies by model, skull integrity, damage pattern, species, strain, sex, assessment, function and the injury parameters BIKObase records.",
+    "dimensions": ["model", "skull", "pattern", "species", "strain", "sex", "test", "fn"],
+    "injuryParametersUnder": "BIKO_00785"
+  },
+  "competencyQuestions": [
+    {
+      "id": "cq1",
+      "kind": "classification-grid",
+      "question": "Which preclinical TBI models produce open- or closed-head injury, and which produce focal or diffuse damage?",
+      "axes": [["BIKO_00783", "BIKO_01073"], ["BIKO_01101", "BIKO_01102"]],
+      "over": "models"
+    },
+    {
+      "id": "cq2",
+      "kind": "assessment-lists",
+      "question": "Which behavioral assessments measure motor function, and which measure memory?",
+      "functions": ["BIKO_00546", "BIKO_00543"],
+      "over": "BIKO_00594"
+    },
+    {
+      "id": "cq3",
+      "kind": "feature-table",
+      "question": "How do preclinical TBI models compare across skull integrity, damage pattern and biomechanical mechanism?",
+      "columns": [
+        { "label": "Skull integrity", "values": ["BIKO_00783", "BIKO_01073"] },
+        { "label": "Damage pattern", "values": ["BIKO_01101", "BIKO_01102"] },
+        { "label": "Biomechanical mechanism", "property": "BIKO_001274", "under": "BIKO_01066" }
+      ],
+      "over": "models",
+      "groupBy": "all-columns"
+    }
+  ]
+}

@@ -37,10 +37,11 @@ Identity: the individual's IRI (e.g. `BIKOkb_000001`). Several studies may share
 | sex | `BIKO_00861` | asserted |
 | strain | `BIKO_00623` hasStrain (literal codes such as `biko:BIKO_00763`, resolved to term labels when the code names a term, otherwise shown as recorded) | asserted |
 | injury | `BIKO_01191` isAboutModel → Injury | asserted |
+| models | most specific model classes the Injury is an instance of | inferred |
 | assessments | `BIKO_00864` hasAssessment and `BIKO_01192` isAboutAssessment → Assessment | asserted |
 | skullIntegrity | from Injury types: `BIKO_00783` closed / `BIKO_01073` open | inferred |
 | damagePattern | from Injury types: `BIKO_01101` focal / `BIKO_01102` diffuse | inferred |
-| functionsMeasured | Functions F such that an assessment ⊑ `BIKO_000019` isMeasurementOf some F, F ⊑ Nervous System Function (`BIKO_01007`) | inferred |
+| functionsMeasured | Functions F such that an `isAboutAssessment` individual ⊑ `BIKO_000019` isMeasurementOf some F, F ⊑ Nervous System Function (`BIKO_01007`) | inferred |
 | injuryParameters | values on the Injury for each InjuryParameter (below), as recorded | asserted |
 | otherMetadata | every other literal on the study or injury, labelled by its property label (or IRI) | asserted |
 
