@@ -96,7 +96,7 @@ story depends on this phase.
 - [X] T034 Create `bikobase/_dev/ci/compare.mjs`: compare site and HermiT results per study, model, use case and CQ; honour `bikobase/data/known-differences.json`; fail on stale entries; write `diff.md` (depends on T031, T033)
 - [X] T035 Create `.github/workflows/bikobase-check.yml` per contracts/hermit-check.md: on every pull request and manual run; `tests` job on a Node 22 + current-release matrix; `hermit` job on the live data (Java 17, cached pinned ROBOT, T031 → T032 → T033 → T034, artifacts uploaded); `a11y` job placeholder wired in Phase 7 (depends on T034)
 - [X] T036 Create `.github/workflows/bikobase-snapshot.yml` per contracts/hermit-check.md "Snapshot workflow": `workflow_dispatch` with `refresh_snapshot` input; run T032 and T033 on the snapshot and write `bikobase/_dev/tests/snapshot/expected-hermit.json`; run `hermit.sh --all-entailments` on every file in `bikobase/_dev/tests/fixtures/` and write `bikobase/_dev/tests/fixtures/expected-hermit/<name>.json` (all inferred subclass and type assertions, plus the release fixtures' study/model/query results); commit to `bikobase-snapshot/<date>` and open a pull request whose body lists the changes and says to close and reopen it to start checks (depends on T032, T033)
-- [ ] T037 Generate the first `bikobase/_dev/tests/snapshot/expected-hermit.json`: push the branch, run `.github/workflows/bikobase-snapshot.yml` from GitHub Actions with `refresh_snapshot=false`, close and reopen its pull request so checks run, review, and merge it into `bikobase-Interface`; this also creates `bikobase/_dev/tests/fixtures/expected-hermit/`; T010, T014 and T075 then pass (depends on T005, T009, T029, T036)
+- [ ] T037 Generate the first `bikobase/_dev/tests/snapshot/expected-hermit.json`: push the branch; because the workflow is not yet on `main` (GitHub offers "Run workflow" only for workflows on the default branch), `.github/workflows/bikobase-snapshot.yml` carries a temporary `push` trigger for `bikobase-Interface` and starts on that push with `refresh_snapshot=false` (the trigger is removed in T079); in GitHub Settings → Actions → General, allow GitHub Actions to create pull requests; close and reopen its pull request so checks run, review, and merge it into `bikobase-Interface`; this also creates `bikobase/_dev/tests/fixtures/expected-hermit/`; T010, T014 and T075 then pass (depends on T005, T009, T029, T036)
 
 **Checkpoint**: Foundation ready. `node --test bikobase/_dev/tests/` passes offline, `expected-hermit.json` exists, and the `hermit` job runs on a pull request.
 
@@ -222,7 +222,8 @@ swap), performance confirmation, validation, merge gate
 - [ ] T076 [P] Keyboard and screen-reader pass across all Release 1 views (focus order, visible focus, labelled controls including the parameter range inputs, live-region announcements); fix issues in `bikobase/js/views/` and `bikobase/css/bikobase.css`
 - [ ] T077 Confirm the performance tests (T015, T050) pass on the CI runners; if the load check fails and the reasoner cannot be made fast enough, implement the IndexedDB fallback in `bikobase/js/worker.js` per research R2
 - [ ] T078 Run every validation scenario in `specs/001-bikobase-interface/quickstart.md` (1–15) locally with `python3 -m http.server`, and record results in the pull request description
-- [ ] T079 Open the pull request from `bikobase-Interface` to `main`; confirm the `tests`, `hermit` and `a11y` jobs pass; confirm no file outside `bikobase/` changed except `.github/workflows/bikobase-check.yml` and `.github/workflows/bikobase-snapshot.yml` (Principle IX); the project lead sets `tests`, `hermit` and `a11y` as required status checks for `main` in the repository's branch protection settings before merging (constitution "Development Workflow")
+- [ ] T079 Remove the temporary `push` trigger (and its comments) from `.github/workflows/bikobase-snapshot.yml`, leaving `workflow_dispatch` as its only trigger per contracts/hermit-check.md "Snapshot workflow"; confirm the workflow file still parses and that no other workflow pushes to or opens pull requests against `bikobase-Interface` automatically (depends on T037)
+- [ ] T080 Open the pull request from `bikobase-Interface` to `main`; confirm T079 is done (the snapshot workflow has no `push` trigger); confirm the `tests`, `hermit` and `a11y` jobs pass; confirm no file outside `bikobase/` changed except `.github/workflows/bikobase-check.yml` and `.github/workflows/bikobase-snapshot.yml` (Principle IX); the project lead sets `tests`, `hermit` and `a11y` as required status checks for `main` in the repository's branch protection settings before merging (constitution "Development Workflow")
 
 ---
 
@@ -231,7 +232,7 @@ swap), performance confirmation, validation, merge gate
 ### Phase Dependencies
 
 - **Setup (Phase 1)**: no dependencies
-- **Foundational (Phase 2)**: depends on Setup; blocks all user stories. T037 needs the branch pushed to GitHub.
+- **Foundational (Phase 2)**: depends on Setup; blocks all user stories. T037 needs the branch pushed to GitHub; it runs through a temporary `push` trigger that T079 removes before the pull request to `main` (T080).
 - **US1 (Phase 3)** and **US2 (Phase 4)**: depend on Foundational; both P1
 - **US3 (Phase 5)**: depends on Foundational; T062 also touches files from US1 and US2
 - **US4 (Phase 6)**: depends on Foundational; T066 reads the reasoner limits (T018) and known differences (T022)
@@ -248,7 +249,7 @@ swap), performance confirmation, validation, merge gate
 
 - Tests first, and they must fail before implementation
 - Parser → reasoner → explain/config → index → worker → app
-- `definitions.json` → queries → CI scripts → snapshot workflow → first expected results (T037)
+- `definitions.json` → queries → CI scripts → snapshot workflow → first expected results (T037) → … → remove the temporary trigger (T079) → pull request to `main` (T080)
 - Site results + HermiT results before the comparison
 
 ### Parallel Opportunities
@@ -335,7 +336,7 @@ complete (spec FR-035), so it is validated on the branch and locally.
 | FR-031 | T071 |
 | FR-032 | T003, T075 |
 | FR-033 | T028, T072, T076 |
-| FR-034 | T005, T006, T008–T015, T031–T037, T038, T045 |
+| FR-034 | T005, T006, T008–T015, T031–T037, T038, T045, T079 |
 | FR-035 | task structure; T013 (reserved views) |
 | SC-001 | T038, T045 |
 | SC-002 | T049 |

@@ -164,7 +164,8 @@ bikobase/
         └── compare.mjs        # site vs. HermiT, honours data/known-differences.json
 
 .github/workflows/bikobase-check.yml     # PR gate: tests → HermiT on live data → compare → a11y
-.github/workflows/bikobase-snapshot.yml  # manual: refresh snapshot (optional) → HermiT →
+.github/workflows/bikobase-snapshot.yml  # manual (+ temporary push trigger until T079):
+                                         #   refresh snapshot (optional) → HermiT →
                                          #   open PR with snapshot + expected-hermit.json
 
 Removed: bikobase/script.js, bikobase/papers.json, bikobase/styles.css

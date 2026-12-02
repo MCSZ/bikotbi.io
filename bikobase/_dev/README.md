@@ -28,6 +28,8 @@ node --test "bikobase/_dev/tests/**/*.test.mjs"
 - `tests/snapshot/` and `tests/fixtures/expected-hermit/` are **never edited by hand**. They are
   regenerated only by the manually started workflow `.github/workflows/bikobase-snapshot.yml`,
   which opens a pull request for review. Adding or changing a fixture means re-running it.
+  Until the workflow is on `main`, it also starts on pushes to `bikobase-Interface` that touch
+  the snapshot, fixtures, CI scripts or query definitions (temporary; removed by tasks.md T079).
 - Expected reasoning results always come from HermiT, never from hand-written values
   (constitution Principle VIII).
 - HermiT and ROBOT run only in GitHub Actions; nothing here needs Java on your computer.

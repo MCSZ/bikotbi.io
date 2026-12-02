@@ -49,6 +49,12 @@ reasons for every entry. Adding an entry is a reviewed change (Principle IV).
 ## Snapshot workflow (manual)
 
 Workflow: `.github/workflows/bikobase-snapshot.yml`. Trigger: `workflow_dispatch` only.
+
+During development, before the workflow exists on `main`, it also has a temporary `push` trigger
+for `bikobase-Interface` (limited to changes in the snapshot, fixtures, CI scripts, query
+definitions and the workflow itself), because GitHub offers "Run workflow" only for workflows on
+the default branch. A push-triggered run behaves as `refresh_snapshot=false`. The trigger is
+removed before merging to `main` (tasks.md T079).
 Permissions: `contents: write`, `pull-requests: write`.
 
 | Input | Default | Effect |

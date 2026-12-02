@@ -135,7 +135,9 @@ There are two kinds of check: offline tests on a **frozen snapshot** (Principle 
   match for supported constructs, subset for unsupported ones), so no expected result anywhere
   in the tests is written by hand (Principle VIII).
 - `expected-hermit.json` is produced only by a manually started workflow,
-  `.github/workflows/bikobase-snapshot.yml` (`workflow_dispatch`). It optionally refreshes the
+  `.github/workflows/bikobase-snapshot.yml` (`workflow_dispatch`; until the workflow reaches
+  `main`, a temporary `push` trigger on `bikobase-Interface` stands in for the manual start and is
+  removed before merging, tasks.md T079). It optionally refreshes the
   snapshot from the live data file (an input), runs steps 3–4 below on the snapshot, and opens a
   pull request containing the new snapshot and expected file for review. Ordinary pull-request
   checks read these files and never rewrite them.

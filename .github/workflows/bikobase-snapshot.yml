@@ -1,15 +1,35 @@
 # Regenerate HermiT's expected results for the frozen test snapshot and the test ontologies, and
 # open a pull request with them (research R7, contracts/hermit-check.md "Snapshot workflow").
-# Started by hand only. Ordinary pull-request checks never write these files.
+# Started by hand. Ordinary pull-request checks never write these files.
+#
+# TEMPORARY (tasks.md T037): also runs on pushes to bikobase-Interface, because GitHub only offers
+# "Run workflow" for workflows that exist on the default branch. Remove the `push:` block below
+# before merging to main (tasks.md T079). A run triggered by push uses refresh_snapshot=false.
 name: bikobase-snapshot
 
 on:
+  # TEMPORARY: remove before merging to main (tasks.md T079).
+  push:
+    branches: [bikobase-Interface]
+    paths:
+      - 'bikobase/_dev/tests/snapshot/**'
+      - 'bikobase/_dev/tests/fixtures/*.ttl'
+      - 'bikobase/_dev/ci/**'
+      - 'bikobase/js/config.js'
+      - 'bikobase/js/queries.js'
+      - 'bikobase/queries/**'
+      - '.github/workflows/bikobase-snapshot.yml'
   workflow_dispatch:
     inputs:
       refresh_snapshot:
         description: 'Copy bikobase/data/bikobase.ttl to the test snapshot first'
         type: boolean
         default: false
+
+# One run at a time per branch; a newer push replaces a waiting run.
+concurrency:
+  group: bikobase-snapshot-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: write
