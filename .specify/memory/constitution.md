@@ -1,50 +1,115 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+- Version change: 1.0.0 → 1.0.1 (PATCH)
+- Modified principles:
+  IX. Contained (NON-NEGOTIABLE): title unchanged. Clarifies that website code and data stay in
+  bikobase/. Exempts development tooling (.specify/, .claude/, specs/, .github/workflows/,
+  .gitignore), and names the folders and root-level site files that stay untouched.
+- Added sections: none
+- Removed sections: none
+- Dependent templates: not modified by this command (they read the constitution at runtime).
+- Deferred TODOs: none
+-->
+# BIKObase Constitution
+
+BIKObase is the public interface to the BIKO-TBI ontology and the BIKObase knowledgebase of
+curated preclinical traumatic brain injury (TBI) studies.
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Static Only
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+The site MUST run on GitHub Pages with no server, no database and no build step required to
+deploy. All querying and reasoning MUST happen in the browser from files served statically.
+Updating the data MUST require nothing more than replacing files in `bikobase/data/`.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+*Rationale*: the project must stay free to host, easy to maintain and still running when nobody
+is actively looking after it.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. No Invention (NON-NEGOTIABLE)
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+The site MUST show only what is asserted in BIKO/BIKObase or what follows logically from BIKO
+axioms. Nothing may be guessed, estimated, defaulted or hard-coded into results. Any value that
+cannot be determined MUST be shown as "not classified" (for inferred classifications) or
+"not recorded" (for missing asserted data), never left blank or filled in.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+*Rationale*: a scientific resource loses its value once readers cannot tell curated fact from
+filler.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. Transparent Inference
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Every inferred value MUST be traceable to the axioms that produced it. The interface MUST let a
+user see, on demand, which assertions and which BIKO axioms led to each inferred classification.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### IV. Scientific Accuracy
+
+Results MUST match those produced by Protégé with the HermiT reasoner on the same ontology and
+data files. Any known difference or limitation (for example, unsupported OWL constructs) MUST be
+disclosed on the site where it can affect results.
+
+### V. FAIR and Open
+
+- The ontology and data files the site uses MUST be downloadable from the site.
+- Term IRIs MUST be shown wherever a term is displayed in detail.
+- Every result table MUST be exportable as CSV.
+- Every query result MUST have a shareable link that reproduces it (state encoded in the URL).
+
+### VI. Simplicity First
+
+The home page MUST show only search, the use cases and the competency questions. Further detail
+(term definitions, provenance, inference traces, study records) MUST appear on demand rather
+than up front. New features MUST NOT add clutter to the home page.
+
+### VII. Accessible and Mobile-Usable
+
+The site MUST meet WCAG 2.1 Level AA and MUST be fully usable on mobile screen sizes, including
+keyboard navigation, sufficient contrast and screen-reader labels for interactive controls.
+
+### VIII. Tested Against a Fixed Snapshot
+
+Every reasoning rule and every use case/competency question MUST have automated tests that run
+against a fixed, versioned snapshot of the data. Expected results in these tests MUST come from
+the data and Protégé/HermiT (Principle IV), not from hand-written guesses.
+
+### IX. Contained (NON-NEGOTIABLE)
+
+All website code and data MUST stay inside `bikobase/`.
+
+Development tooling is exempt: `.specify/`, `.claude/`, `specs/`, `.github/workflows/` and
+`.gitignore` MAY be created or modified.
+
+All other folders in the repository (for example `ontology/`, `bikoNet/`, `src/`, `subpage/`,
+`assets/`) and all root-level site files (for example `README.md`, `_config.yml`,
+`biko_ontology.md`, `modules-local.ttl`, `slims.ttl`) MUST NOT be modified.
+
+*Rationale*: the rest of the repository belongs to the wider BIKO-TBI project, and BIKObase
+work must not change it. Spec Kit and CI need their own folders at the repository root.
+
+## Data and Privacy
+
+- Only files intended for publication may be committed.
+- Anything in `private/` MUST NOT be committed or published.
+- The repository MUST NOT contain personal data, credentials or unpublished material.
+
+## Development Workflow
+
+- All work MUST happen on a branch; nothing is committed directly to `main`.
+- Changes MUST reach `main` only through a reviewed pull request.
+- The automated tests (Principle VIII) and the Protégé count check (Principle IV) MUST pass
+  before a pull request is merged.
+- Reviewers MUST confirm the change complies with this constitution.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution takes precedence over other project practices. The project lead (repository
+owner) MUST approve every amendment. Each amendment MUST be recorded with a new version number
+and its date.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+Versioning follows semantic versioning:
+- MAJOR: a principle or governance rule is removed or redefined in an incompatible way.
+- MINOR: a principle or section is added or materially expanded.
+- PATCH: clarifications and wording fixes that do not change meaning.
+
+Compliance is checked at every pull request review and at the "Constitution Check" step of each
+feature plan. Any deviation MUST be justified in the plan and approved by the project lead.
+
+**Version**: 1.0.1 | **Ratified**: 2026-11-30 | **Last Amended**: 2026-11-30
