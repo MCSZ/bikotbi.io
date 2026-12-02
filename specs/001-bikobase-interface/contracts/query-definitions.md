@@ -24,7 +24,11 @@ into OWL query classes for HermiT. Changing a question means editing this file o
     }
   ],
   "uc2": {
-    "parameters": ["model", "skull", "pattern", "species", "strain", "sex", "test", "fn"]
+    "id": "uc2",
+    "title": "Combine study dimensions and injury parameters",
+    "description": "…",
+    "dimensions": ["model", "skull", "pattern", "species", "strain", "sex", "test", "fn"],
+    "injuryParametersUnder": "BIKO_00785"
   },
   "competencyQuestions": [
     { "id": "cq1", "kind": "classification-grid",
@@ -61,7 +65,11 @@ accepted).
 | `assessment-lists` | per function: assessment classes measuring it (incl. subfunctions) | subclasses of `Q_<cq>_<fn> ≡ isMeasurementOf some fn` |
 | `feature-table` | each model → value per column, grouped by identical rows | as grid, plus subclasses of `Q_mech_<F> ≡ specifiesBiomechanicalFeature some F` |
 
-Use-case cards show `|result|` as the study count.
+Use-case cards show `|result|` as the study count. The UC2 card shows the number of studies and
+the number of injury parameters recorded / defined (both computed from the data); its parameter
+list is every data property under `injuryParametersUnder` (via the property hierarchy), split
+into recorded (≥ 1 value on an injury) and "not yet recorded in BIKObase" (research R15). UC2 has
+no fixed answer and no HermiT comparison of its own; its filters reuse fields that are compared.
 
 ## Rules
 

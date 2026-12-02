@@ -45,7 +45,8 @@ SC-004's 10 s budget, so no caching is planned.
 
 **Performance check**: an automated test measures load + parse + classify time on the
 snapshot and fails if it exceeds 2× the 1.5 s baseline (3 s), so regressions from derivation
-tracking or the new index are caught early. Caching the worker's index in IndexedDB (keyed by
+tracking or the new index are caught early. A second check requires a search and a
+three-filter combination to update in ≤ 1 s (SC-004). Caching the worker's index in IndexedDB (keyed by
 the data file's version IRI and size) is a fallback only, to be built if the check fails and
 the slowdown cannot be fixed in the reasoner.
 
@@ -96,13 +97,13 @@ JavaScript); shipping HermiT's materialised output (see R2).
 
 ## R5. Search semantics
 
-**Decision**: Implement the clarified rule (spec FR-002a). Search words are normalised
+**Decision**: Implement the clarified rule (spec FR-002). Search words are normalised
 (case, whitespace, hyphens) and matched against term labels and all synonym annotations
 (`oboInOwl:hasExactSynonym` — 931 uses; `hasRelatedSynonym` and `hasBroadSynonym` — 11),
 term local IDs (e.g. `BIKO_00783`), full IRIs and PMIDs. For each matched term, studies are
 collected whose injury/model individual or assessment is asserted or inferred to be an
 instance of the term or any subterm. Text matches are found in the study's recorded literal
-values. Each study row carries a set of match kinds: `asserted`, `inferred`, `text`.
+values. Each study row carries a set of match kinds: `asserted`, `inferred`, `text match`.
 
 **Rationale**: matches the spec; keeps provenance visible.
 
@@ -118,10 +119,38 @@ the three `oboInOwl` synonym properties, each labelled by type. Anything absent 
 
 ## R7. Producing expected results with HermiT (CI)
 
-**Decision**: A GitHub Actions workflow, `.github/workflows/bikobase-check.yml`, runs on every
-pull request:
+There are two kinds of check: offline tests on a **frozen snapshot** (Principle VIII), and a
+**live check** that compares the site with HermiT on the current data file on every pull request.
 
-1. **Node tests** (`node --test`) — unit and snapshot tests; no network.
+**Frozen snapshot and committed expected results**
+
+- `bikobase/_dev/tests/snapshot/bikobase.ttl` is a committed copy of the data, with
+  `bikobase/_dev/tests/snapshot/expected-hermit.json` beside it: HermiT's results for that copy
+  (same shape as `hermit-results.json`, including the snapshot's version IRI and SHA-256).
+- Node tests compare the site's results on the snapshot with `expected-hermit.json`. Nothing in
+  the Node tests is hand-written as an expected UC/CQ answer or count.
+- The small test ontologies in `bikobase/_dev/tests/fixtures/` (one per reasoning rule, plus
+  two mini data releases) get the same treatment: the snapshot workflow runs HermiT on each and
+  commits `fixtures/expected-hermit/<name>.json`. Rule tests compare with those files (exact
+  match for supported constructs, subset for unsupported ones), so no expected result anywhere
+  in the tests is written by hand (Principle VIII).
+- `expected-hermit.json` is produced only by a manually started workflow,
+  `.github/workflows/bikobase-snapshot.yml` (`workflow_dispatch`). It optionally refreshes the
+  snapshot from the live data file (an input), runs steps 3–4 below on the snapshot, and opens a
+  pull request containing the new snapshot and expected file for review. Ordinary pull-request
+  checks read these files and never rewrite them.
+- A test fails if the snapshot's SHA-256 differs from the one recorded in `expected-hermit.json`
+  (the snapshot was changed without regenerating the expected results).
+- No Java or ROBOT is needed on the project lead's Mac.
+- GitHub does not start workflows on pull requests opened with the default workflow token. The
+  snapshot workflow therefore states in the pull request body that checks must be started by
+  closing and reopening it (or by pushing an empty commit), unless a fine-grained token with
+  pull-request rights is later added as a repository secret.
+
+**Live check**: the workflow `.github/workflows/bikobase-check.yml` runs on every pull request:
+
+1. **Node tests** (`node --test`) — unit tests and snapshot tests against
+   `expected-hermit.json`; no network.
 2. **Site results**: a Node script runs the site's own pipeline (same modules as the browser)
    on `bikobase/data/bikobase.ttl` and writes `site-results.json`.
 3. **Query ontology**: a Node script turns the shared query definitions
@@ -138,7 +167,7 @@ pull request:
    focal/diffuse). Output: `hermit-results.json`.
 5. **Compare**: a Node script compares the two files per study, per model, per use case and
    per competency question. Any difference not listed in
-   `bikobase/known-differences.json` fails the job and prints the differing items.
+   `bikobase/data/known-differences.json` fails the job and prints the differing items.
 
 The function set in step 3 is taken from HermiT's own classification (two passes: classify,
 list subclasses of Nervous System Function, generate query classes, classify again), so the
@@ -149,18 +178,22 @@ and the constitution's "Protégé count check" gate. Query classes are the stand
 make HermiT answer existential questions, which its axiom generators do not materialise.
 
 **Alternatives considered**: hand-exported Protégé results (rejected in clarification);
-comparing counts only (would miss two errors that cancel out).
+comparing counts only (would miss two errors that cancel out); regenerating expected results
+on every pull request (the tests would then never check against a fixed reference); running
+ROBOT locally (needs Java and ROBOT on the project lead's Mac; rejected).
 
-**Local runs**: Java is present on the project lead's machine, so the same script can run
-locally after downloading ROBOT. The last CI output is not committed; Node tests that do not
-need HermiT run offline.
+**Local runs**: Node tests run offline against the committed snapshot and expected file. The
+live HermiT check runs in CI only. Its outputs (`site-results.json`, `hermit-results.json`,
+`diff.md`) are workflow artifacts and are never committed.
 
 ## R8. Where tests and tooling live
 
 **Decision**: Tests and CI scripts live in `bikobase/_dev/`. The site is built by GitHub
 Pages' Jekyll, which does not publish folders whose names start with `_`, so these files stay
-in the repository but off the public site. The only file outside `bikobase/` is
-`.github/workflows/bikobase-check.yml` (allowed by Principle IX).
+in the repository but off the public site. The frozen snapshot and its expected results live in
+`bikobase/_dev/tests/snapshot/`. The only files outside `bikobase/` are the two workflows,
+`.github/workflows/bikobase-check.yml` and `.github/workflows/bikobase-snapshot.yml` (allowed by
+Principle IX).
 
 **Alternatives considered**: a root-level `tests/` folder (forbidden by Principle IX);
 publishing tests under `bikobase/tests/` (harmless, but clutters the public site).
@@ -221,3 +254,31 @@ root-level licence file is added.
 `search.html` and `about.html` as described in R1, and replace `styles.css` with
 `bikobase/css/bikobase.css`, deleting the old file. Remove the links to the missing
 `resources.html` and `contact.html`.
+
+## R15. Use case 2: parameters from the data
+
+**Decision**: UC2's dimensions are model, skull integrity, damage pattern, species, strain,
+sex, assessment and function, plus every data property BIKO places under hasTBIparameter
+(`BIKO_00785`, 22 sub-properties in the current file, found through the reasoner's property
+hierarchy rather than a list in code). A parameter is "recorded" when at least one injury
+individual has a value for it (for example impact velocity on 69 injuries, impact depth on 61,
+tip diameter on 69, drop height on 32 in the current file); the others are listed as "not yet
+recorded in BIKObase". Numeric parameters get minimum/maximum inputs and text parameters get a
+list of recorded values; filters compare recorded values exactly as stored (no unit
+conversion). Data properties on injuries that are not under hasTBIparameter (for example
+hasImpactWeight_g) are still shown in the study panel, but are not offered as UC2 filters until
+BIKO places them under hasTBIparameter.
+
+**Rationale**: FR-008 requires the parameter list to come from the data and to say which ones
+have no data yet; the ontology already groups the parameters.
+
+**Alternatives considered**: a hand-picked parameter list (breaks Principle II and FR-032);
+every data property on injuries (would mix identifiers and notes in with parameters).
+
+## R16. Disclosing known differences next to results
+
+**Decision**: `bikobase/js/known-differences.js` loads `bikobase/data/known-differences.json`
+and indexes it by path (`studies.<id>.<field>`, `models.<id>.<field>`, `queries.<id>`). Result
+tables, CQ answers and the study panel show a small marker ("differs from HermiT") on any
+affected value, linking to the reason on the About page (FR-022, Principle IV). The file sits
+in `bikobase/data/` so it is replaced together with the data.

@@ -41,6 +41,7 @@ Identity: the individual's IRI (e.g. `BIKOkb_000001`). Several studies may share
 | skullIntegrity | from Injury types: `BIKO_00783` closed / `BIKO_01073` open | inferred |
 | damagePattern | from Injury types: `BIKO_01101` focal / `BIKO_01102` diffuse | inferred |
 | functionsMeasured | Functions F such that an assessment ⊑ `BIKO_000019` isMeasurementOf some F, F ⊑ Nervous System Function (`BIKO_01007`) | inferred |
+| injuryParameters | values on the Injury for each InjuryParameter (below), as recorded | asserted |
 | otherMetadata | every other literal on the study or injury, labelled by its property label (or IRI) | asserted |
 
 Links: PubMed from `pmid` digits; DOI as recorded (prefix `https://doi.org/` only when the
@@ -63,6 +64,25 @@ A class subsumed by Preclinical traumatic brain injury model (`BIKO_000028`) or
 | skullIntegrity, damagePattern | subsumption under the four classification classes (inferred) |
 | biomechanicalMechanism | most specific F with Model ⊑ `BIKO_001274` specifiesBiomechanicalFeature some F, F ⊑ Biomechanical feature `BIKO_01066` (inferred) |
 | studyCount | studies whose Injury is an instance of the model (asserted or inferred) |
+
+## InjuryParameter
+
+A data property under hasTBIparameter (`BIKO_00785`), found through the property hierarchy
+(22 in the current file). Used by UC2 (spec FR-008, research R15).
+
+| Field | Source |
+|---|---|
+| iri, label | property IRI; `rdfs:label` (else the IRI) |
+| valueKind | `number` if every recorded value is numeric, else `string` |
+| recordedCount | number of Injury individuals with ≥ 1 value |
+| status | `recorded` if recordedCount ≥ 1, else `not yet recorded in BIKObase` |
+
+## KnownDifference
+
+An entry in `bikobase/data/known-differences.json` (contracts/hermit-check.md): `path`
+(`studies.<id>.<field>`, `models.<id>.<field>` or `queries.<id>`), `site`, `hermit`, `reason`.
+Any displayed value whose path is listed carries a "differs from HermiT" marker linking to the
+reason on the About page (research R16).
 
 ## Assessment and Function
 

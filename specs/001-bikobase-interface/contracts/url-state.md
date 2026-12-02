@@ -18,6 +18,8 @@ written as its full IRI, percent-encoded. Multiple values are comma-separated.
 | Results: use case | `?view=results&uc=uc1` | id from `queries/definitions.json` |
 | Results: studies for a term | `?view=results&term=BIKO_00783` | asserted + inferred under the term |
 | Results: filters | add any of `skull=closed\|open\|nc`, `pattern=focal\|diffuse\|nc`, `model=`, `fn=`, `test=`, `species=`, `strain=`, `sex=` | `nc` = not classified; term-valued filters take term ids |
+| Results: injury-parameter filters (UC2) | add `p.<property id>=<min>..<max>` for numbers (either side may be empty) or `p.<property id>=<value>` for text, e.g. `p.BIKO_00792=2..5` | property ids are hasTBIparameter sub-properties; values compared as recorded |
+| Results: UC2 entry | `?view=results&uc=uc2&refine=1` | opens all studies with Refine open |
 | Results: Refine panel open | add `refine=1` | |
 | Results: study panel open | add `study=BIKOkb_000001` | |
 | Term page | `?view=term&id=BIKO_00783` | |
@@ -48,5 +50,5 @@ view opens with everything else applied and a message naming what is no longer a
 ## Reserved for Release 2
 
 `view=network` (with `focus=<term id>`) and `view=dl&expr=<Manchester expression>`. Release 1
-treats them as unknown views and shows the home view with a short "not available yet"
-message only if such an address is opened directly; no links to them exist in Release 1.
+treats them as unknown views and shows the normal home view, with no message (spec FR-035). No
+links to them exist in Release 1.

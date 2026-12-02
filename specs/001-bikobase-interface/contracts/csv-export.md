@@ -28,7 +28,9 @@ Applies to the results table, the CQ3 table and the CQ1/CQ2 answers.
 | Damage pattern | inferred value |
 | Species | labels |
 | Functions measured | labels |
-| Match | `asserted`, `inferred`, `text` (search results only) |
+| Match | `asserted`, `inferred`, `text match` (search results only) |
+| *one column per active injury-parameter filter* | the recorded value(s), headed by the property label (or IRI); `not recorded` if none |
+| HermiT difference | `yes` if any value in the row is listed in `bikobase/data/known-differences.json`, else empty |
 
 ## File name
 

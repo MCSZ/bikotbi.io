@@ -5,8 +5,8 @@
 - Python 3 (any local static server works; Python's is used here).
 - Node 22 or newer for tests (the project lead's Mac has Node 26). Check with
   `node --version`.
-- Optional, for the HermiT check locally: Java 17+ and the ROBOT jar (see
-  [contracts/hermit-check.md](contracts/hermit-check.md)).
+- No Java or ROBOT: HermiT runs only in GitHub Actions
+  ([contracts/hermit-check.md](contracts/hermit-check.md)).
 
 ## Run the site locally
 
@@ -25,18 +25,18 @@ data file and the Web Worker from disk.
 node --test bikobase/_dev/tests/
 ```
 
-Expected: all tests pass, offline.
+Expected: all tests pass, offline. Snapshot tests compare with the committed
+`bikobase/_dev/tests/snapshot/expected-hermit.json`.
 
-## Run the HermiT comparison (optional, locally)
+## HermiT checks (GitHub Actions only)
 
-```sh
-node bikobase/_dev/ci/site-results.mjs
-node bikobase/_dev/ci/query-ontology.mjs
-bikobase/_dev/ci/hermit.sh
-node bikobase/_dev/ci/compare.mjs
-```
-
-Expected: "No differences" (or only those in `bikobase/known-differences.json`).
+- **Every pull request**: the `hermit` job compares the site with HermiT on the live data file.
+  Expected: no differences, or only those in `bikobase/data/known-differences.json`.
+- **After replacing the data** (when the snapshot should follow): on GitHub, open
+  **Actions → bikobase-snapshot → Run workflow**, choose the branch, and set
+  `refresh_snapshot` to `true`. It opens a pull request with the new snapshot and
+  `expected-hermit.json`. Close and reopen that pull request to start its checks, review the
+  listed changes, and merge it.
 
 ## Validation scenarios (map to spec user stories)
 
@@ -55,3 +55,5 @@ Expected: "No differences" (or only those in `bikobase/known-differences.json`).
 | 11 | Check header/footer on any view | About, How to cite, Contact (GitHub issues), versions, CC BY 4.0 / MIT notice, data download (US4-1, US4-3) |
 | 12 | Keyboard only, and at 375 px width | Scenarios 1–9 completable (SC-006) |
 | 13 | Rename `data/bikobase.ttl` temporarily | Error message naming the missing file (edge case) |
+| 14 | Open the use case 2 card; in Refine set impact velocity 2–5 m/s | Studies with recorded velocity in range; parameters with no data listed as "not yet recorded in BIKObase" (FR-008) |
+| 15 | Open `?view=dl` (a reserved Release 2 address) | Normal home view, no message |

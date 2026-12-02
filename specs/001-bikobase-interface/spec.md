@@ -87,7 +87,7 @@ check the table, the CSV and the reloaded shared address against the expected re
 1a. **Given** a search for a synonym of a BIKO term (for example a synonym of "closed head
    injury model"), **When** the results load, **Then** they include every study asserted or
    inferred to fall under that term or its subterms, plus text matches, and each row shows
-   whether it matched as asserted, inferred or by text.
+   whether it matched as "asserted", "inferred" or "text match".
 2. **Given** a results view, **When** it loads, **Then** the study table shows citation, model,
    skull integrity, damage pattern, species and functions measured for each study, and the
    filters stay hidden until the user selects **Refine**.
@@ -268,6 +268,16 @@ Protégé's DL Query tab on the same snapshot.
   GitHub issues (https://github.com/MCSZ/bikotbi.io/issues), plus a note that the
   corresponding author is listed in the BIKO-TBI paper; no personal email is published.
 
+*Decisions from the consistency analysis (2026-12-02):*
+
+- Offline tests use a frozen, committed snapshot with HermiT's expected results committed
+  beside it, regenerated only by a manually started workflow that opens a pull request.
+- The known-differences file lives in `bikobase/data/` and travels with the data.
+- Reserved Release 2 addresses open the normal home view, with no message.
+- Search match kinds are "asserted", "inferred" and "text match" everywhere.
+- UC2's parameters are taken from BIKO's hasTBIparameter properties; parameters with no
+  values in BIKObase are listed as not yet recorded.
+
 ## Requirements *(mandatory)*
 
 ### Functional Requirements
@@ -276,14 +286,13 @@ Protégé's DL Query tab on the same snapshot.
 
 - **FR-001**: The home view MUST be served at `bikobase/` and show only a search bar, the use
   case cards and the competency questions CQ1–CQ3.
-- **FR-002**: The search bar MUST search both studies and ontology terms (labels, synonyms and
-  identifiers, including PMIDs and IRIs).
-- **FR-002a**: When the search words match a BIKO term's label or any of its synonyms, the
-  results MUST list every study asserted or inferred to fall under that term or any of its
-  subterms, plus every study whose recorded metadata contains the words as text. Each study
-  row MUST show how it matched: "asserted", "inferred" (with its explanation available in the
-  study panel) or "text match". A study matching in several ways is listed once, showing all
-  the ways it matched.
+- **FR-002**: The search bar MUST search both ontology terms (labels, synonyms, local ids and
+  IRIs) and studies (PMIDs and recorded metadata text). When the search words match a BIKO
+  term's label or any of its synonyms, the results MUST list every study asserted or inferred
+  to fall under that term or any of its subterms, plus every study whose recorded metadata
+  contains the words as text. Each study row MUST show how it matched: "asserted", "inferred"
+  (with its explanation available in the study panel) or "text match". A study matching in
+  several ways is listed once, showing all the ways it matched.
 - **FR-003**: Each use case card MUST show the number of studies that meet it, computed from
   the data.
 - **FR-004**: Each competency question MUST expand on demand to show its answer, derived from
@@ -311,9 +320,15 @@ Protégé's DL Query tab on the same snapshot.
 - **FR-007**: UC1 MUST let users find studies by inferred injury attributes in combination,
   including at least "closed-head studies with memory assessments" and "closed-head diffuse
   studies with memory assessments".
-- **FR-008**: UC2 MUST let users combine any injury parameters that BIKObase records (for
-  example model, skull integrity, damage pattern, species, strain, sex, assessment and
-  function) and MUST list parameters with no recorded data as not yet available.
+- **FR-008**: UC2 MUST let users combine any study dimensions and injury parameters that
+  BIKObase records: model, skull integrity, damage pattern, species, strain, sex, assessment
+  and function, plus every injury parameter BIKO defines under hasTBIparameter
+  (`BIKO_00785`; for example impact velocity, impact depth, impact duration, tip diameter,
+  drop height). Parameter filters compare recorded values only (exact value, or a minimum and
+  maximum for numbers); a study with no value for a filtered parameter is excluded and counted
+  as "not recorded". The list of parameters MUST come from the data, and parameters BIKO
+  defines but BIKObase has no values for MUST be listed as "not yet recorded in BIKObase".
+  The home view MUST show a UC2 card that opens the results view with **Refine** open.
 
 **Results view**
 
@@ -362,7 +377,9 @@ Protégé's DL Query tab on the same snapshot.
 - **FR-021**: Values that cannot be determined MUST read "not classified" (inference) or "not
   recorded" (asserted data), consistently in every view and in the CSV.
 - **FR-022**: Results MUST match Protégé with HermiT on the same files; any known difference or
-  reasoning limitation MUST be stated on the About page and next to the affected result.
+  reasoning limitation MUST be stated on the About page and next to the affected result
+  (in result tables, CQ answers and the study panel), with a link to the stated reason. Known
+  differences are kept in a reviewed file in `bikobase/data/`, so they travel with the data.
 
 **Openness, citation and identity**
 
@@ -390,14 +407,21 @@ Protégé's DL Query tab on the same snapshot.
   same key terms.
 - **FR-033**: All pages MUST meet WCAG 2.1 Level AA and be fully usable on mobile screens and
   by keyboard.
-- **FR-034**: Every reasoning rule, use case and competency question MUST have automated tests
-  against a fixed snapshot of the data, with expected results taken from Protégé/HermiT.
-  The expected results MUST be produced automatically, not by hand: on every pull request, an
-  automated check classifies the snapshot with the HermiT reasoner and compares, for every
-  study and model, the inferred skull integrity, damage pattern and functions measured, and
-  the answer and count of every use case and competency question, with the site's results.
-  Any mismatch not listed as a known difference on the About page fails the check and blocks
-  the merge (this is the constitution's "Protégé count check").
+- **FR-034**: Every reasoning rule, use case and competency question MUST have automated tests.
+  - **Fixed snapshot**: offline tests run against a frozen, committed copy of the data (with
+    its version IRI and checksum), not the live data file, so replacing the live data never
+    changes what the tests expect.
+  - **Expected results from HermiT, never by hand**: HermiT's results for the snapshot are
+    committed beside it. They are regenerated only by a manually started automated workflow
+    that opens a pull request with the new file for review; ordinary pull-request checks read
+    the file and never rewrite it. A snapshot whose checksum does not match the expected-results
+    file fails the checks.
+  - **Live data check**: on every pull request, an automated check also classifies the live
+    data file with HermiT and compares, for every study and model, the inferred skull
+    integrity, damage pattern and functions measured, and the answer and count of every use
+    case and competency question, with the site's results. Any mismatch not listed as a known
+    difference fails the check and blocks the merge (the constitution's "Protégé count check").
+  - **Required checks**: these checks MUST be configured as required before merging into `main`.
 - **FR-035**: Release 1 MUST deliver User Stories 1–4 (FR-001 to FR-015 and FR-020 to FR-034)
   and replace the old `bikobase/` pages. Release 2 adds the network view (FR-016, FR-017) and
   the DL query (FR-018, FR-019). Release 1 MUST NOT show links or placeholders for Release 2
