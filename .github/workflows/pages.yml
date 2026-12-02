@@ -26,16 +26,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
+      # Development files are not part of the site (Principle IX keeps _config.yml unchanged, so
+      # they are removed from the build machine's copy here; the repository is not affected).
+      - name: Leave development files out of the site
+        run: rm -rf specs
       - name: Setup Pages
-        uses: actions/configure-pages@v2
+        uses: actions/configure-pages@v5
       - name: Build with Jekyll
         uses: actions/jekyll-build-pages@v1
         with:
           source: ./
           destination: ./_site
+      - name: Check that no development files are published
+        run: |
+          found="$(find _site \( -path '_site/specs' -o -name '_dev' \) -print)"
+          if [ -n "$found" ]; then
+            echo "::error::Development files would be published:"
+            echo "$found"
+            exit 1
+          fi
+          echo "No specs/ or _dev/ in _site."
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v1
+        uses: actions/upload-pages-artifact@v3
 
   # Deployment job
   deploy:
@@ -47,4 +60,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v1
+        uses: actions/deploy-pages@v4
