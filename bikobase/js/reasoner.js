@@ -90,7 +90,10 @@ export class Reasoner {
     add('AllDisjointClasses', g.byP(RDF + 'type').filter((t) => t.o === OWL + 'AllDisjointClasses').length);
     add('allValuesFrom', g.byP(OWL + 'allValuesFrom').length);
     add('complementOf', g.byP(OWL + 'complementOf').length);
-    add('cardinality', CARDINALITY.reduce((n, p) => n + g.byP(p).length, 0));
+    // A qualified minimum of 1 or more is supported (read as "some") unless it is on the subclass
+    // side; that case is noted while loading (_gci). Every other cardinality restriction is counted.
+    const readAsSome = (t) => t.p === OWL + 'minQualifiedCardinality' && Number(t.o?.v) >= 1 && g.one(t.s, OWL + 'onClass');
+    add('cardinality', CARDINALITY.reduce((n, p) => n + g.byP(p).filter((t) => !readAsSome(t)).length, 0));
     add('property chains and transitive properties', g.byP(OWL + 'propertyChainAxiom').length +
       g.byP(RDF + 'type').filter((t) => t.o === OWL + 'TransitiveProperty').length);
     return Reasoner.UNSUPPORTED.filter((u) => counts.get(u.construct)).map((u) => ({ ...u, count: counts.get(u.construct) }));
@@ -184,7 +187,7 @@ export class Reasoner {
     if (R.k === 'and') { for (const x of R.xs) this._gci(L, x, src); return; }
     if (L.k === 'or') { for (const x of L.xs) this._gci(x, R, src); return; }
     if (R.k === 'or') { if (src.length) this._note('unionOf on the superclass side'); return; }
-    if (L.weak) return;
+    if (L.weak) { if (src.length) this._note('cardinality'); return; }
     const r = R.k === 'n' ? R.n : this._name(R);
     if (R.k === 'some') {
       const l = this._lhs(L); if (l === null) return;

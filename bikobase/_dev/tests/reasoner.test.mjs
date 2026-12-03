@@ -16,15 +16,21 @@ async function site(name) {
   const graph = new Graph(parseTurtle(await readFixture(name)).triples);
   const reasoner = new Reasoner(graph);
   reasoner.saturate();
-  return siteEntailments(graph, reasoner);
+  return { entailments: siteEntailments(graph, reasoner), unsupported: reasoner.unsupportedFound() };
 }
 
 for (const file of fixtures) {
   const name = file.replace(/\.ttl$/, '');
   const unsupported = name.startsWith('unsupported-');
   test(`${name}: site entailments ${unsupported ? '⊆' : '='} HermiT`, async () => {
+    const { entailments: actual, unsupported: found } = await site(file);
+    if (!unsupported) {
+      // A rule fixture must use only supported constructs; otherwise an exact match with HermiT
+      // is not expected and the fixture itself is wrong (checked before reading HermiT's file).
+      assert.deepEqual(found.map((u) => u.construct), [],
+        `fixture ${file} uses constructs the reasoner does not support; remove them or rename it unsupported-*`);
+    }
     const expected = await loadFixtureExpected(name);
-    const actual = await site(file);
     if (!unsupported) {
       assert.deepEqual(actual.subClassOf, expected.subClassOf, 'inferred subclasses differ from HermiT');
       assert.deepEqual(actual.types, expected.types, 'inferred types differ from HermiT');

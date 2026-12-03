@@ -9,5 +9,4 @@
 :B a owl:Class .
 :C a owl:Class .
 [ a owl:Class ; owl:unionOf ( :A :B ) ] rdfs:subClassOf :C .
-:U a owl:Class ; owl:equivalentClass [ a owl:Class ; owl:unionOf ( :A :B ) ] .
 :x a owl:NamedIndividual , :B .
