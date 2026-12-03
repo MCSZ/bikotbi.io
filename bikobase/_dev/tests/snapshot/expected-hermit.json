@@ -1,0 +1,4849 @@
+{
+ "data": {
+  "versionIri": "https://www.bikotbi.org/ontology/releases/2026-1-05/",
+  "sha256": "1dde726dcf56929f76a08587e885410e76b722b51a9aa00b7e2d067ea212963e"
+ },
+ "studies": {
+  "BIKOkb_000001": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000002": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000003": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000004": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000005": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000006": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000007": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000008": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000009": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000010": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000011": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000012": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000013": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000014": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000015": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000016": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000017": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000018": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000019": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000020": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000021": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000022": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000023": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000024": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000025": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000026": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000027": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000028": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000029": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000030": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00850",
+    "BIKO_00896",
+    "BIKO_00908",
+    "BIKO_01173",
+    "BIKO_01177",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000031": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000032": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000033": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00850",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000034": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000035": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000036": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000037": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000038": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_00894"
+   ]
+  },
+  "BIKOkb_000039": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000040": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000041": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00895",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000042": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000043": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_00894"
+   ]
+  },
+  "BIKOkb_000044": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000045": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_00895",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000046": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000047": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000048": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_00895"
+   ]
+  },
+  "BIKOkb_000049": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000050": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000051": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000052": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000053": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000054": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00895",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000055": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000056": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000057": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00895",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000058": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00895",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000059": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000060": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000061": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_00895"
+   ]
+  },
+  "BIKOkb_000062": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000063": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000064": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000065": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000066": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00855",
+    "BIKO_00908"
+   ]
+  },
+  "BIKOkb_000067": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000068": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00848",
+    "BIKO_00850"
+   ]
+  },
+  "BIKOkb_000069": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000070": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000071": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000072": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00852",
+    "BIKO_00853"
+   ]
+  },
+  "BIKOkb_000073": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_00895"
+   ]
+  },
+  "BIKOkb_000074": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000075": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000076": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000077": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000078": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00850",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000079": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00850",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000080": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000081": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000082": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000083": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_01177",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000084": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00848",
+    "BIKO_00849"
+   ]
+  },
+  "BIKOkb_000085": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000086": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000087": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000088": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000089": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000090": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00894",
+    "BIKO_00895"
+   ]
+  },
+  "BIKOkb_000091": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000092": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_00895"
+   ]
+  },
+  "BIKOkb_000093": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00895",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000094": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00850",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000095": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_00895"
+   ]
+  },
+  "BIKOkb_000096": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000097": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00549",
+    "BIKO_00895"
+   ]
+  },
+  "BIKOkb_000098": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000099": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000100": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00549",
+    "BIKO_00895"
+   ]
+  },
+  "BIKOkb_000101": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000102": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000103": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000104": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000105": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000106": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000107": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000108": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000109": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000110": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000111": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000112": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000113": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000114": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00852",
+    "BIKO_00854"
+   ]
+  },
+  "BIKOkb_000115": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00852",
+    "BIKO_00854"
+   ]
+  },
+  "BIKOkb_000116": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000117": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00855"
+   ]
+  },
+  "BIKOkb_000118": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00894"
+   ]
+  },
+  "BIKOkb_000119": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00848",
+    "BIKO_00850"
+   ]
+  },
+  "BIKOkb_000120": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00894"
+   ]
+  },
+  "BIKOkb_000121": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00852",
+    "BIKO_00853"
+   ]
+  },
+  "BIKOkb_000122": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00894",
+    "BIKO_00895"
+   ]
+  },
+  "BIKOkb_000123": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": [
+    "BIKO_00848",
+    "BIKO_00849"
+   ]
+  },
+  "BIKOkb_000124": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000125": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_00895",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000126": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_00855",
+    "BIKO_00895",
+    "BIKO_00908",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000127": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000128": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00852",
+    "BIKO_00854"
+   ]
+  },
+  "BIKOkb_000129": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000130": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000131": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000132": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000133": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000134": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00894",
+    "BIKO_00895",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000135": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00549",
+    "BIKO_00895"
+   ]
+  },
+  "BIKOkb_000136": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000137": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00852",
+    "BIKO_00854"
+   ]
+  },
+  "BIKOkb_000138": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000139": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00549",
+    "BIKO_00895"
+   ]
+  },
+  "BIKOkb_000140": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000141": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00852",
+    "BIKO_00854"
+   ]
+  },
+  "BIKOkb_000142": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000143": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00852",
+    "BIKO_00854",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000144": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000145": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00852"
+   ]
+  },
+  "BIKOkb_000146": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00895",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000147": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000148": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000149": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00895",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000150": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000151": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000152": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00852",
+    "BIKO_00853"
+   ]
+  },
+  "BIKOkb_000153": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000154": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000155": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00895",
+    "BIKO_00898",
+    "BIKO_01173",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000156": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00549",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00895"
+   ]
+  },
+  "BIKOkb_000157": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000158": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000159": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000160": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000161": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000162": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000163": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000164": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00852",
+    "BIKO_00853"
+   ]
+  },
+  "BIKOkb_000165": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000166": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000167": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000168": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000169": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000170": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000171": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00549",
+    "BIKO_00895"
+   ]
+  },
+  "BIKOkb_000172": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000173": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000174": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000175": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000176": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000177": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000178": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000179": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000180": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000181": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000182": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000183": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00894",
+    "BIKO_00895"
+   ]
+  },
+  "BIKOkb_000184": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000185": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000186": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000187": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000188": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000189": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000190": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000191": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000192": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_00894"
+   ]
+  },
+  "BIKOkb_000193": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000194": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000195": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000196": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_00855",
+    "BIKO_00896",
+    "BIKO_00908",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000197": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000198": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000199": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000200": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000201": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000202": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000203": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00850",
+    "BIKO_00896",
+    "BIKO_00908",
+    "BIKO_01173",
+    "BIKO_01177",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000204": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00894",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000205": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000206": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000207": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000208": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00895",
+    "BIKO_00898",
+    "BIKO_01173",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000209": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000210": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00894"
+   ]
+  },
+  "BIKOkb_000211": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00852",
+    "BIKO_00853"
+   ]
+  },
+  "BIKOkb_000212": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00850",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000213": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00850",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000214": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000215": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00855"
+   ]
+  },
+  "BIKOkb_000216": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000217": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000218": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00850",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000219": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000220": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000221": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000222": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000223": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00850",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000224": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000225": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000226": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000227": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_00895",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000228": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000229": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000230": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00895",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000231": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00852",
+    "BIKO_00854"
+   ]
+  },
+  "BIKOkb_000232": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00852",
+    "BIKO_00853"
+   ]
+  },
+  "BIKOkb_000233": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00852",
+    "BIKO_00853"
+   ]
+  },
+  "BIKOkb_000234": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000235": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000236": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000237": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000238": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000239": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000240": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00894",
+    "BIKO_00895"
+   ]
+  },
+  "BIKOkb_000241": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000242": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00895",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000243": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000244": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000245": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000246": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000247": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000248": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00852",
+    "BIKO_00854"
+   ]
+  },
+  "BIKOkb_000249": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000250": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000251": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000252": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000253": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000254": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000255": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000256": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00852",
+    "BIKO_00853"
+   ]
+  },
+  "BIKOkb_000257": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000258": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00852",
+    "BIKO_00853"
+   ]
+  },
+  "BIKOkb_000259": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000260": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00896",
+    "BIKO_01177",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000261": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00896",
+    "BIKO_01177",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000262": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000263": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000264": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00852",
+    "BIKO_00853"
+   ]
+  },
+  "BIKOkb_000265": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000266": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000267": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000268": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000269": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00850",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000270": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000271": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000272": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_01177",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000273": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000274": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000275": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000276": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000277": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000278": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000279": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000280": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000281": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000282": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000283": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000284": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000285": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000286": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000287": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000288": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000289": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000290": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00894",
+    "BIKO_00895"
+   ]
+  },
+  "BIKOkb_000291": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000292": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000293": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000294": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00894",
+    "BIKO_00895",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000295": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000296": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000297": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000298": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00852",
+    "BIKO_00854"
+   ]
+  },
+  "BIKOkb_000299": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000300": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000301": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000302": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000303": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000304": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00894",
+    "BIKO_00895"
+   ]
+  },
+  "BIKOkb_000305": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00852",
+    "BIKO_00853"
+   ]
+  },
+  "BIKOkb_000306": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000307": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000308": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000309": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000310": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000311": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000312": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000313": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000314": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00894",
+    "BIKO_00895",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000315": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000316": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00852",
+    "BIKO_00854"
+   ]
+  },
+  "BIKOkb_000317": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000318": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00895",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000319": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000320": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000321": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000322": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00894"
+   ]
+  },
+  "BIKOkb_000323": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000324": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000325": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000326": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000327": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000328": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000329": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000330": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000331": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000332": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000333": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000334": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000335": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000336": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000337": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00852",
+    "BIKO_00854"
+   ]
+  },
+  "BIKOkb_000338": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000339": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000340": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000341": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000342": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000343": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00852"
+   ]
+  },
+  "BIKOkb_000344": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00852",
+    "BIKO_00853"
+   ]
+  },
+  "BIKOkb_000345": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_01175",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000346": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000347": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000348": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000349": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00850",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000350": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000351": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000352": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000353": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000354": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000355": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00852",
+    "BIKO_00853"
+   ]
+  },
+  "BIKOkb_000356": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000357": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000358": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000359": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000360": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00853",
+    "BIKO_00854",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000361": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000362": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000363": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000364": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00549",
+    "BIKO_00895"
+   ]
+  },
+  "BIKOkb_000365": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000366": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000367": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00852",
+    "BIKO_00853"
+   ]
+  },
+  "BIKOkb_000368": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00852",
+    "BIKO_00853"
+   ]
+  },
+  "BIKOkb_000369": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000370": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000371": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000372": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00850",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_00895",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000373": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00894"
+   ]
+  },
+  "BIKOkb_000374": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00894"
+   ]
+  },
+  "BIKOkb_000375": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00549",
+    "BIKO_00895"
+   ]
+  },
+  "BIKOkb_000376": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000377": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000378": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000379": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000380": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00894",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000381": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00549",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00895"
+   ]
+  },
+  "BIKOkb_000382": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00549",
+    "BIKO_00895"
+   ]
+  },
+  "BIKOkb_000383": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000384": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00852",
+    "BIKO_00853"
+   ]
+  },
+  "BIKOkb_000385": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000386": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000387": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000388": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000389": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00895",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000390": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00850",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_00896",
+    "BIKO_01177",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000391": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000392": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000393": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000394": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00549",
+    "BIKO_00895"
+   ]
+  },
+  "BIKOkb_000395": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_00895"
+   ]
+  },
+  "BIKOkb_000396": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000397": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00852",
+    "BIKO_00853"
+   ]
+  },
+  "BIKOkb_000398": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000399": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000400": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000401": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000402": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000403": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000404": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000405": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000406": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000407": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000408": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00848",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_00908",
+    "BIKO_01173"
+   ]
+  },
+  "BIKOkb_000409": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000410": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000411": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000412": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000413": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000414": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00852",
+    "BIKO_00853"
+   ]
+  },
+  "BIKOkb_000415": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000416": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000417": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00852",
+    "BIKO_00854",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000418": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000419": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000420": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000421": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000422": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000423": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000424": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000425": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000426": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00895",
+    "BIKO_00896",
+    "BIKO_01177",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000427": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000428": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000429": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00848",
+    "BIKO_00850",
+    "BIKO_00852",
+    "BIKO_00853"
+   ]
+  },
+  "BIKOkb_000430": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000431": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00549",
+    "BIKO_00895"
+   ]
+  },
+  "BIKOkb_000432": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00894",
+    "BIKO_00895"
+   ]
+  },
+  "BIKOkb_000433": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000434": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00850",
+    "BIKO_00852",
+    "BIKO_00853"
+   ]
+  },
+  "BIKOkb_000435": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00894",
+    "BIKO_00895"
+   ]
+  },
+  "BIKOkb_000436": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000437": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00895",
+    "BIKO_00896",
+    "BIKO_01177",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000438": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000439": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000440": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000441": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000442": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000443": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000444": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000445": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00894",
+    "BIKO_00895"
+   ]
+  },
+  "BIKOkb_000446": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000447": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000448": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000449": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000450": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_01177"
+   ]
+  },
+  "BIKOkb_000451": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000452": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000453": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000454": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000455": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000456": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00549",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00895"
+   ]
+  },
+  "BIKOkb_000457": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000458": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000459": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000460": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00848",
+    "BIKO_00850",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_00895",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000461": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000462": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00894",
+    "BIKO_00895"
+   ]
+  },
+  "BIKOkb_000463": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000464": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00848",
+    "BIKO_00849",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_00895",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000465": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00549",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000466": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000467": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000468": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000469": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000470": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000471": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000472": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000473": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000474": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000475": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000476": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000477": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000478": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000479": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000480": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000481": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000482": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000483": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000484": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000485": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000486": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000487": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000488": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000489": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00546",
+    "BIKO_00852",
+    "BIKO_00853"
+   ]
+  },
+  "BIKOkb_000490": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000491": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000492": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000493": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000494": {
+   "skull": [],
+   "pattern": [],
+   "functions": [
+    "BIKO_00543",
+    "BIKO_00545",
+    "BIKO_00546",
+    "BIKO_00549",
+    "BIKO_00566",
+    "BIKO_00852",
+    "BIKO_00853",
+    "BIKO_00854",
+    "BIKO_00896",
+    "BIKO_01178"
+   ]
+  },
+  "BIKOkb_000495": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000496": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000497": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000498": {
+   "skull": [],
+   "pattern": [],
+   "functions": []
+  },
+  "BIKOkb_000499": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000500": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  },
+  "BIKOkb_000501": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "functions": []
+  }
+ },
+ "models": {
+  "BIKO_000024": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "mechanism": [
+    "BIKO_01082"
+   ]
+  },
+  "BIKO_000025": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "mechanism": [
+    "BIKO_01079"
+   ]
+  },
+  "BIKO_000026": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [],
+   "mechanism": [
+    "BIKO_01184"
+   ]
+  },
+  "BIKO_000027": {
+   "skull": [],
+   "pattern": [],
+   "mechanism": []
+  },
+  "BIKO_000029": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "mechanism": [
+    "BIKO_01184"
+   ]
+  },
+  "BIKO_000030": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "mechanism": [
+    "BIKO_01184"
+   ]
+  },
+  "BIKO_000033": {
+   "skull": [
+    "BIKO_01073"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "mechanism": [
+    "BIKO_01079"
+   ]
+  },
+  "BIKO_000034": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "mechanism": [
+    "BIKO_01079"
+   ]
+  },
+  "BIKO_000035": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "mechanism": [
+    "BIKO_01080"
+   ]
+  },
+  "BIKO_000036": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01101"
+   ],
+   "mechanism": [
+    "BIKO_01079"
+   ]
+  },
+  "BIKO_001213": {
+   "skull": [],
+   "pattern": [],
+   "mechanism": []
+  },
+  "BIKO_00780": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "mechanism": [
+    "BIKO_01082"
+   ]
+  },
+  "BIKO_00781": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "mechanism": [
+    "BIKO_01082"
+   ]
+  },
+  "BIKO_00784": {
+   "skull": [],
+   "pattern": [],
+   "mechanism": []
+  },
+  "BIKO_00869": {
+   "skull": [],
+   "pattern": [],
+   "mechanism": []
+  },
+  "BIKO_00871": {
+   "skull": [],
+   "pattern": [],
+   "mechanism": []
+  },
+  "BIKO_01119": {
+   "skull": [
+    "BIKO_00783"
+   ],
+   "pattern": [
+    "BIKO_01102"
+   ],
+   "mechanism": [
+    "BIKO_01082"
+   ]
+  },
+  "BIKO_01121": {
+   "skull": [],
+   "pattern": [],
+   "mechanism": []
+  }
+ },
+ "queries": {
+  "uc1": [
+   "BIKOkb_000045",
+   "BIKOkb_000048",
+   "BIKOkb_000126",
+   "BIKOkb_000133",
+   "BIKOkb_000146",
+   "BIKOkb_000155",
+   "BIKOkb_000156",
+   "BIKOkb_000201",
+   "BIKOkb_000203",
+   "BIKOkb_000210",
+   "BIKOkb_000240",
+   "BIKOkb_000243",
+   "BIKOkb_000272",
+   "BIKOkb_000282",
+   "BIKOkb_000390"
+  ],
+  "uc1b": [
+   "BIKOkb_000045",
+   "BIKOkb_000048",
+   "BIKOkb_000126",
+   "BIKOkb_000133",
+   "BIKOkb_000146",
+   "BIKOkb_000155",
+   "BIKOkb_000156",
+   "BIKOkb_000201",
+   "BIKOkb_000203",
+   "BIKOkb_000210",
+   "BIKOkb_000240",
+   "BIKOkb_000243",
+   "BIKOkb_000272",
+   "BIKOkb_000282"
+  ],
+  "cq1": {
+   "BIKO_00783": [
+    "BIKO_000024",
+    "BIKO_000034",
+    "BIKO_000035",
+    "BIKO_000036",
+    "BIKO_00780",
+    "BIKO_00781",
+    "BIKO_01119"
+   ],
+   "BIKO_01073": [
+    "BIKO_000025",
+    "BIKO_000026",
+    "BIKO_000029",
+    "BIKO_000030",
+    "BIKO_000033"
+   ],
+   "BIKO_01101": [
+    "BIKO_000025",
+    "BIKO_000029",
+    "BIKO_000033",
+    "BIKO_000036"
+   ],
+   "BIKO_01102": [
+    "BIKO_000024",
+    "BIKO_000030",
+    "BIKO_000034",
+    "BIKO_000035",
+    "BIKO_00780",
+    "BIKO_00781",
+    "BIKO_01119"
+   ]
+  },
+  "cq2": {
+   "BIKO_00546": [
+    "BIKO_000252",
+    "BIKO_000257",
+    "BIKO_000267",
+    "BIKO_000271",
+    "BIKO_000277",
+    "BIKO_000278",
+    "BIKO_000285",
+    "BIKO_000286",
+    "BIKO_000287",
+    "BIKO_000288",
+    "BIKO_000290",
+    "BIKO_000291",
+    "BIKO_00564",
+    "BIKO_00802"
+   ],
+   "BIKO_00543": [
+    "BIKO_000251",
+    "BIKO_000273",
+    "BIKO_000276",
+    "BIKO_000282",
+    "BIKO_000293",
+    "BIKO_000298",
+    "BIKO_00801"
+   ]
+  }
+ }
+}

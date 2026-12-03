@@ -1,0 +1,214 @@
+{
+ "data": {
+  "sha256": "78da4ed3bc04e08638236419aec596252926297ff6460e2752843aaf8af053c4"
+ },
+ "subClassOf": {
+  "http://example.org/fx#Acceleration": [
+   "https://www.bikotbi.org/ontology/BIKO_01066"
+  ],
+  "http://example.org/fx#Beam": [
+   "https://www.bikotbi.org/ontology/BIKO_00594"
+  ],
+  "http://example.org/fx#Cortical": [
+   "https://www.bikotbi.org/ontology/BIKO_000028",
+   "https://www.bikotbi.org/ontology/BIKO_01073",
+   "https://www.bikotbi.org/ontology/BIKO_01101"
+  ],
+  "http://example.org/fx#Impact": [
+   "https://www.bikotbi.org/ontology/BIKO_01066"
+  ],
+  "http://example.org/fx#Intact": [],
+  "http://example.org/fx#Local": [],
+  "http://example.org/fx#Maze": [
+   "https://www.bikotbi.org/ontology/BIKO_00594"
+  ],
+  "http://example.org/fx#Opened": [],
+  "http://example.org/fx#Unplaced": [
+   "https://www.bikotbi.org/ontology/BIKO_000028"
+  ],
+  "http://example.org/fx#WeightDrop": [
+   "https://www.bikotbi.org/ontology/BIKO_000028",
+   "https://www.bikotbi.org/ontology/BIKO_00783",
+   "https://www.bikotbi.org/ontology/BIKO_01102"
+  ],
+  "http://example.org/fx#Wide": [],
+  "https://www.bikotbi.org/ontology/BIKO_000028": [],
+  "https://www.bikotbi.org/ontology/BIKO_00543": [
+   "https://www.bikotbi.org/ontology/BIKO_01007"
+  ],
+  "https://www.bikotbi.org/ontology/BIKO_00546": [
+   "https://www.bikotbi.org/ontology/BIKO_01007"
+  ],
+  "https://www.bikotbi.org/ontology/BIKO_00594": [],
+  "https://www.bikotbi.org/ontology/BIKO_00783": [
+   "https://www.bikotbi.org/ontology/BIKO_000028"
+  ],
+  "https://www.bikotbi.org/ontology/BIKO_01007": [],
+  "https://www.bikotbi.org/ontology/BIKO_01010": [],
+  "https://www.bikotbi.org/ontology/BIKO_01066": [],
+  "https://www.bikotbi.org/ontology/BIKO_01073": [
+   "https://www.bikotbi.org/ontology/BIKO_000028"
+  ],
+  "https://www.bikotbi.org/ontology/BIKO_01101": [
+   "https://www.bikotbi.org/ontology/BIKO_000028"
+  ],
+  "https://www.bikotbi.org/ontology/BIKO_01102": [
+   "https://www.bikotbi.org/ontology/BIKO_000028"
+  ]
+ },
+ "types": {
+  "https://www.bikotbi.org/ontology/BIKOkb_000001": [
+   "https://www.bikotbi.org/ontology/BIKO_01010"
+  ],
+  "https://www.bikotbi.org/ontology/BIKOkb_000001_assessment1": [
+   "http://example.org/fx#Maze",
+   "https://www.bikotbi.org/ontology/BIKO_00594"
+  ],
+  "https://www.bikotbi.org/ontology/BIKOkb_000001_injury": [
+   "http://example.org/fx#WeightDrop",
+   "https://www.bikotbi.org/ontology/BIKO_000028",
+   "https://www.bikotbi.org/ontology/BIKO_00783",
+   "https://www.bikotbi.org/ontology/BIKO_01102"
+  ],
+  "https://www.bikotbi.org/ontology/BIKOkb_000002": [
+   "https://www.bikotbi.org/ontology/BIKO_01010"
+  ],
+  "https://www.bikotbi.org/ontology/BIKOkb_000002_assessment1": [
+   "http://example.org/fx#Beam",
+   "https://www.bikotbi.org/ontology/BIKO_00594"
+  ],
+  "https://www.bikotbi.org/ontology/BIKOkb_000002_injury": [
+   "http://example.org/fx#WeightDrop",
+   "https://www.bikotbi.org/ontology/BIKO_000028",
+   "https://www.bikotbi.org/ontology/BIKO_00783",
+   "https://www.bikotbi.org/ontology/BIKO_01102"
+  ],
+  "https://www.bikotbi.org/ontology/BIKOkb_000003": [
+   "https://www.bikotbi.org/ontology/BIKO_01010"
+  ],
+  "https://www.bikotbi.org/ontology/BIKOkb_000003_injury": [
+   "http://example.org/fx#Unplaced",
+   "https://www.bikotbi.org/ontology/BIKO_000028"
+  ],
+  "https://www.bikotbi.org/ontology/BIKOkb_000004": [
+   "https://www.bikotbi.org/ontology/BIKO_01010"
+  ],
+  "https://www.bikotbi.org/ontology/BIKOkb_000004_assessment1": [
+   "http://example.org/fx#Maze",
+   "https://www.bikotbi.org/ontology/BIKO_00594"
+  ],
+  "https://www.bikotbi.org/ontology/BIKOkb_000004_injury": [
+   "http://example.org/fx#WeightDrop",
+   "https://www.bikotbi.org/ontology/BIKO_000028",
+   "https://www.bikotbi.org/ontology/BIKO_00783",
+   "https://www.bikotbi.org/ontology/BIKO_01102"
+  ]
+ },
+ "results": {
+  "data": {
+   "versionIri": "https://www.bikotbi.org/ontology/releases/fixture-b/",
+   "sha256": "78da4ed3bc04e08638236419aec596252926297ff6460e2752843aaf8af053c4"
+  },
+  "studies": {
+   "BIKOkb_000001": {
+    "skull": [
+     "BIKO_00783"
+    ],
+    "pattern": [
+     "BIKO_01102"
+    ],
+    "functions": [
+     "BIKO_00543"
+    ]
+   },
+   "BIKOkb_000002": {
+    "skull": [
+     "BIKO_00783"
+    ],
+    "pattern": [
+     "BIKO_01102"
+    ],
+    "functions": [
+     "BIKO_00546"
+    ]
+   },
+   "BIKOkb_000003": {
+    "skull": [],
+    "pattern": [],
+    "functions": []
+   },
+   "BIKOkb_000004": {
+    "skull": [
+     "BIKO_00783"
+    ],
+    "pattern": [
+     "BIKO_01102"
+    ],
+    "functions": [
+     "BIKO_00543"
+    ]
+   }
+  },
+  "models": {
+   "http://example.org/fx#Cortical": {
+    "skull": [
+     "BIKO_01073"
+    ],
+    "pattern": [
+     "BIKO_01101"
+    ],
+    "mechanism": [
+     "http://example.org/fx#Impact"
+    ]
+   },
+   "http://example.org/fx#Unplaced": {
+    "skull": [],
+    "pattern": [],
+    "mechanism": []
+   },
+   "http://example.org/fx#WeightDrop": {
+    "skull": [
+     "BIKO_00783"
+    ],
+    "pattern": [
+     "BIKO_01102"
+    ],
+    "mechanism": [
+     "http://example.org/fx#Acceleration"
+    ]
+   }
+  },
+  "queries": {
+   "uc1": [
+    "BIKOkb_000001",
+    "BIKOkb_000004"
+   ],
+   "uc1b": [
+    "BIKOkb_000001",
+    "BIKOkb_000004"
+   ],
+   "cq1": {
+    "BIKO_00783": [
+     "http://example.org/fx#WeightDrop"
+    ],
+    "BIKO_01073": [
+     "http://example.org/fx#Cortical"
+    ],
+    "BIKO_01101": [
+     "http://example.org/fx#Cortical"
+    ],
+    "BIKO_01102": [
+     "http://example.org/fx#WeightDrop"
+    ]
+   },
+   "cq2": {
+    "BIKO_00546": [
+     "http://example.org/fx#Beam"
+    ],
+    "BIKO_00543": [
+     "http://example.org/fx#Maze"
+    ]
+   }
+  }
+ }
+}
