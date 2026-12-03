@@ -1,0 +1,20 @@
+{
+ "data": {
+  "sha256": "de947d062dec04abbc086e552328ccf14f0ea24931784716f8e71549c8bc7e95"
+ },
+ "subClassOf": {
+  "http://example.org/fx#A": [
+   "http://example.org/fx#C"
+  ],
+  "http://example.org/fx#B": [
+   "http://example.org/fx#C"
+  ],
+  "http://example.org/fx#C": []
+ },
+ "types": {
+  "http://example.org/fx#x": [
+   "http://example.org/fx#B",
+   "http://example.org/fx#C"
+  ]
+ }
+}
