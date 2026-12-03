@@ -1,0 +1,26 @@
+{
+ "data": {
+  "sha256": "c54e98a306f4e55b559312883139fb1314dbeb39e9615258a572abd7195b402e"
+ },
+ "subClassOf": {
+  "http://example.org/fx#A": [
+   "http://example.org/fx#C",
+   "http://example.org/fx#U"
+  ],
+  "http://example.org/fx#B": [
+   "http://example.org/fx#C",
+   "http://example.org/fx#U"
+  ],
+  "http://example.org/fx#C": [],
+  "http://example.org/fx#U": [
+   "http://example.org/fx#C"
+  ]
+ },
+ "types": {
+  "http://example.org/fx#x": [
+   "http://example.org/fx#B",
+   "http://example.org/fx#C",
+   "http://example.org/fx#U"
+  ]
+ }
+}
