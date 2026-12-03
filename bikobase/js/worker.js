@@ -4,10 +4,7 @@
  *   {type:'ready', index, answers, knownDifferences, definitions}
  *   {type:'error', file, reason}
  * Start it with: worker.postMessage({ type: 'load', base: <page URL> }). */
-import { parseTurtle } from './turtle.js';
-import { Graph, Reasoner } from './reasoner.js';
-import { buildIndex } from './kb-index.js';
-import { prepareQueries, answerQueries } from './queries.js';
+import { runPipeline } from './pipeline.js';
 import { createKnownDifferences } from './known-differences.js';
 import { CONFIG } from './config.js';
 
@@ -28,31 +25,23 @@ async function fetchFile(base, path, as) {
 }
 
 async function load(base) {
-  const triples = [];
+  const sources = [];
   const files = [];
-  for (const [k, path] of CONFIG.dataFiles.entries()) {
+  for (const path of CONFIG.dataFiles) {
     self.postMessage({ type: 'progress', stage: 'loading-data', file: path });
     const { text, bytes } = await fetchFile(base, path, 'text');
+    sources.push({ path, text });
     files.push({ path, bytes });
-    try {
-      triples.push(...parseTurtle(text, { bnodePrefix: `f${k}b` }).triples);
-    } catch (e) {
-      throw Object.assign(new Error(`could not be read: ${e.message}`), { file: path });
-    }
   }
   const definitions = await fetchFile(base, CONFIG.definitionsFile, 'json');
   const differences = await fetchFile(base, CONFIG.knownDifferencesFile, 'json');
   createKnownDifferences(differences); // validates the file
   files.push({ path: CONFIG.knownDifferencesFile, bytes: new TextEncoder().encode(JSON.stringify(differences)).length });
 
-  self.postMessage({ type: 'progress', stage: 'classifying' });
-  const graph = new Graph(triples);
-  const reasoner = new Reasoner(graph);
-  prepareQueries(reasoner, definitions);
-  reasoner.saturate();
-  const index = buildIndex({ graph, reasoner, config: CONFIG, files });
-  const answers = answerQueries({ reasoner, index, definitions, config: CONFIG });
-  index.useCases = Object.keys(answers.useCases);
+  const { index, answers } = runPipeline({
+    sources, definitions, config: CONFIG, files,
+    onStage: (stage) => self.postMessage({ type: 'progress', stage }),
+  });
   return { index, answers, knownDifferences: differences, definitions };
 }
 

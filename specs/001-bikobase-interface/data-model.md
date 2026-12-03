@@ -38,6 +38,7 @@ Identity: the individual's IRI (e.g. `BIKOkb_000001`). Several studies may share
 | strain | `BIKO_00623` hasStrain (literal codes such as `biko:BIKO_00763`, resolved to term labels when the code names a term, otherwise shown as recorded) | asserted |
 | injury | `BIKO_01191` isAboutModel → Injury | asserted |
 | models | most specific model classes the Injury is an instance of | inferred |
+| terms | `{asserted, inferred}`: terms the study falls under (research R5). Asserted: recorded species, sex, assessments, reported model and the told types of its injury and assessment individuals. Inferred: every other entailed type of those individuals, superclasses of recorded classes, skull integrity, damage pattern and functions measured. "Studies for a term" lists and the counts beside models and tests are read from this field, so a count always equals the list it links to |
 | assessments | `BIKO_00864` hasAssessment and `BIKO_01192` isAboutAssessment → Assessment | asserted |
 | skullIntegrity | from Injury types: `BIKO_00783` closed / `BIKO_01073` open | inferred |
 | damagePattern | from Injury types: `BIKO_01101` focal / `BIKO_01102` diffuse | inferred |

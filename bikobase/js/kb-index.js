@@ -125,7 +125,7 @@ export function buildIndex({ graph, reasoner, config, files = [] }) {
     // injury parameters, as recorded on the injury individual(s)
     for (const p of paramIris) {
       const vals = injury.flatMap((inj) => lits(inj, p));
-      if (vals.length) { s.injuryParameters[p] = vals; paramValues.get(p).push(...vals); }
+      if (vals.length) { s.injuryParameters[p] = vals; const all = paramValues.get(p); for (const v of vals) all.push(v); }
     }
     // other literal metadata on the study and the injury, labelled by property label or IRI
     for (const [subject, on] of [[iri, 'study'], ...injury.map((x) => [x, 'injury'])]) {
@@ -156,6 +156,24 @@ export function buildIndex({ graph, reasoner, config, files = [] }) {
     }
     const fns = Object.keys(fnExpl).sort();
     s.functionsMeasured = { status: fns.length ? 'classified' : 'not classified', values: fns, mostSpecific: mostSpecific(fns).sort(), explanations: fnExpl };
+
+    // Terms the study falls under (research R5), used for "studies for a term" lists and counts.
+    // asserted: recorded values and the told types of its injury and assessment individuals;
+    // inferred: everything else the reasoner entails for them (types, superclasses of recorded
+    // classes, classifications and functions measured).
+    const told = (x) => iris(x, RDF + 'type').filter((c) => !c.startsWith(OWL) && !c.startsWith('_:'));
+    const asserted = new Set([
+      ...injury.flatMap(told), ...assessmentIris.flatMap(told),
+      ...s.species, ...s.sex, ...s.assessments.tests, ...s.reportedModel.terms,
+    ]);
+    const inferred = new Set();
+    for (const x of [...injury, ...assessmentIris]) for (const c of reasoner.typesOf(x)) inferred.add(c);
+    for (const v of asserted) for (const c of reasoner.supers(v)) inferred.add(c);
+    for (const c of [...s.skullIntegrity.values, ...s.damagePattern.values, ...fns]) inferred.add(c);
+    s.terms = {
+      asserted: [...asserted].sort(),
+      inferred: [...inferred].filter((c) => isNamed(c) && !asserted.has(c)).sort(),
+    };
     return s;
   });
 

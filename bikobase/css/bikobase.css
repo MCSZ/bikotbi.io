@@ -89,7 +89,77 @@ button:hover, .button:hover { background: var(--blue-dark); border-color: var(--
 .button--secondary { color: var(--blue); background: var(--card); }
 .button--secondary:hover { color: var(--blue-dark); background: var(--blue-tint); }
 
+/* home: search */
+.home-search { margin: 0.5rem 0 2rem; }
+.search-form { display: flex; gap: 0.5rem; max-width: 44rem; margin: 0 auto; }
+.search-form input[type="search"] { flex: 1; min-width: 0; font: inherit; padding: 0.6rem 0.8rem; border: 2px solid var(--line); border-radius: var(--radius); background: var(--card); color: var(--ink); }
+.search-form input[type="search"]:focus-visible { border-color: var(--blue); }
+
+h2 { font-size: 1.35rem; margin: 2rem 0 0.75rem; }
+h1 { font-size: 1.6rem; margin: 0.5rem 0 0.5rem; }
+.note, .lead { color: var(--ink-2); margin: 0 0 1rem; }
+
+/* home: use-case cards */
+.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.card-link { display: block; height: 100%; padding: 1rem 1.1rem; color: var(--ink); text-decoration: none; border-radius: var(--radius); }
+.card-link:hover { background: var(--blue-tint); color: var(--ink); }
+.card h3 { font-size: 1.05rem; margin: 0 0 0.4rem; }
+.card p { margin: 0 0 0.5rem; color: var(--ink-2); font-size: 0.95rem; }
+.card .uc-count { margin: 0; color: var(--ink); }
+.card .count { font-family: var(--font-head); font-weight: 700; font-size: 1.5rem; color: var(--blue); }
+.card .hermit-diff { position: absolute; top: 0.5rem; right: 0.5rem; }
+
+/* home: competency questions */
+.cq-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.cq { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.cq h3 { margin: 0; font-size: 1rem; }
+.cq-toggle { width: 100%; text-align: left; display: flex; gap: 0.75rem; align-items: baseline; color: var(--ink); background: var(--card); border: 0; border-radius: var(--radius); padding: 0.9rem 1.1rem; font-weight: 700; }
+.cq-toggle:hover { background: var(--blue-tint); color: var(--ink); border: 0; }
+.cq-toggle::after { content: '+'; margin-left: auto; color: var(--blue); font-size: 1.3rem; line-height: 1; }
+.cq-toggle[aria-expanded="true"]::after { content: '−'; }
+.cq-id { color: var(--blue); font-family: var(--font-head); flex: none; }
+.cq-answer { padding: 0 1.1rem 1rem; border-top: 1px solid var(--line); }
+.cq-group h4 { margin: 1.25rem 0 0.4rem; font-size: 1rem; }
+.cq-group ul { margin: 0; padding-left: 1.2rem; }
+.cq-group li { margin: 0.2rem 0; }
+.count-note { color: var(--ink-2); font-size: 0.9em; font-weight: 400; }
+.empty, .none { color: var(--ink-2); font-style: italic; }
+.measures { display: block; color: var(--ink-2); font-size: 0.9rem; }
+.measures::before { content: '→ '; }
+.why { font-size: 0.9rem; margin: 0.15rem 0 0.4rem; }
+.why summary { cursor: pointer; color: var(--blue); width: max-content; }
+.why ol { margin: 0.3rem 0; padding-left: 1.4rem; color: var(--ink-2); }
+.answer-actions { margin: 1rem 0 0; }
+.button--secondary { padding: 0.35rem 0.8rem; }
+
+/* tables */
+.table-wrap { overflow-x: auto; margin: 0.75rem 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.5rem 0.65rem; border-bottom: 1px solid var(--line); }
+thead th { background: var(--blue-tint); color: var(--ink); font-family: var(--font-head); font-size: 0.9rem; position: sticky; top: 0; }
+tbody th { font-weight: 400; }
+.cq1-grid td ul { margin: 0; padding-left: 1.1rem; }
+.cq1-grid tbody th, .cq1-grid thead th { font-weight: 700; }
+.group-row th { background: #eef1f4; font-weight: 700; font-size: 0.9rem; }
+.tag a { color: inherit; }
+.tag--term { color: var(--ink); background: #eef1f4; font-weight: 400; }
+.conflict-note { color: var(--warn); font-size: 0.85rem; }
+
+/* results */
+.back { margin: 0; }
+.result-count { margin: 0.5rem 0; }
+.term-iri { font-size: 0.9rem; color: var(--ink-2); }
+.studies td { min-width: 8rem; }
+.study-id { display: block; color: var(--ink-2); font-size: 0.8rem; }
+.inferred-values { display: block; margin-top: 0.2rem; }
+.kind { color: var(--ink-2); font-size: 0.85rem; }
+
 @media (max-width: 375px), (max-width: 30rem) {
   .site-title { font-size: 1.75rem; }
   main { padding: 0.75rem; }
+  .search-form { flex-direction: column; }
+  .cq-toggle { padding: 0.8rem; }
+  .cq-answer { padding: 0 0.8rem 0.8rem; }
+  th, td { padding: 0.4rem 0.5rem; }
 }

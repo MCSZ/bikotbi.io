@@ -3,6 +3,7 @@
  * data and the reasoner. Nothing here holds an answer. */
 import { IND } from './reasoner.js';
 import { explain, explainChain } from './explain.js';
+import { NOT_CLASSIFIED, CONFLICTING } from './kb-index.js';
 
 const B = 'https://www.bikotbi.org/ontology/';
 const idToIri = (id) => (/^[A-Za-z][A-Za-z0-9_]*$/.test(id) ? B + id : id);
@@ -108,26 +109,31 @@ export function answerQueries({ reasoner, index, definitions, config }) {
           const explanation = explainChain(reasoner,
             [{ link: [config.iri.isMeasurementOf, t, bNode] }, ...(bNode === f ? [] : [{ sub: [bNode, f] }])], [],
             `${label(t)} measures ${label(f)}`, label);
-          lists[f].push({ test: t, specific, studyCount: index.studies.filter((s) => s.assessments.individuals.some((a) => reasoner.isA(IND + a.iri, t))).length, explanation });
+          lists[f].push({ test: t, specific, explanation });
         }
       }
       cq[q.id] = { id: q.id, kind: q.kind, question: q.question, functions: fns, lists };
     } else if (q.kind === 'feature-table') {
-      const rows = index.models.map((m) => ({
-        model: m.iri,
-        skull: m.skullIntegrity.values,
-        pattern: m.damagePattern.values,
-        mechanism: m.biomechanicalMechanism.mostSpecific,
-        studyCount: m.studyCount,
-      }));
+      // One row per model; rows with the same values in every column form a group, labelled with
+      // that combination. Cells show the most specific inferred values; nothing is scored.
+      const cell = (f, shown) => ({ status: f.status, values: f.values, shown });
+      const rows = index.models.map((m) => {
+        const skull = cell(m.skullIntegrity, m.skullIntegrity.values);
+        const pattern = cell(m.damagePattern, m.damagePattern.values);
+        const mechanism = cell(m.biomechanicalMechanism, m.biomechanicalMechanism.mostSpecific);
+        return { model: m.iri, skull, pattern, mechanism, combination: [skull, pattern, mechanism].map((c) => [c.status, c.shown]) };
+      });
+      const text = (c) => (c.shown.length ? c.shown.map(label).join(' and ') + (c.status === 'conflicting' ? ` (${CONFLICTING})` : '') : NOT_CLASSIFIED);
+      const columns = q.columns.map((c) => c.label);
       const groups = new Map();
       for (const r of rows) {
-        const key = JSON.stringify([r.skull, r.pattern, r.mechanism]);
-        if (!groups.has(key)) groups.set(key, { key, skull: r.skull, pattern: r.pattern, mechanism: r.mechanism, models: [] });
-        groups.get(key).models.push(r.model);
+        const key = JSON.stringify(r.combination);
+        if (!groups.has(key)) groups.set(key, { label: [r.skull, r.pattern, r.mechanism].map((c, k) => `${columns[k]}: ${text(c)}`).join(' · '), rows: [] });
+        groups.get(key).rows.push(r);
       }
-      const ordered = [...groups.values()].sort((x, y) => y.models.length - x.models.length || x.key.localeCompare(y.key));
-      cq[q.id] = { id: q.id, kind: q.kind, question: q.question, columns: q.columns.map((c) => c.label), groups: ordered };
+      const ordered = [...groups.values()].sort((x, y) => y.rows.length - x.rows.length || x.label.localeCompare(y.label));
+      for (const g of ordered) g.rows.sort((x, y) => label(x.model).localeCompare(label(y.model)));
+      cq[q.id] = { id: q.id, kind: q.kind, question: q.question, columns, groups: ordered };
     }
   }
   return { useCases, cq };

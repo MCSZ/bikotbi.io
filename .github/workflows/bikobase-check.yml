@@ -15,12 +15,17 @@ env:
 
 jobs:
   tests:
-    name: tests (Node ${{ matrix.node }})
-    runs-on: ubuntu-latest
+    name: tests (Node ${{ matrix.node }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
+        os: [ubuntu-latest]
         node: ['22', 'current']
+        include:
+          # macOS has JavaScriptCore (Safari's engine), so stack.test.mjs also runs the pipeline there
+          - os: macos-latest
+            node: '22'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -65,5 +70,37 @@ jobs:
             ${{ runner.temp }}/hermit-results.json
             ${{ runner.temp }}/diff.md
           if-no-files-found: ignore
+
+  browsers:
+    name: browsers (Chromium, Firefox, WebKit)
+    needs: tests
+    runs-on: ubuntu-latest
+    env:
+      PLAYWRIGHT_VERSION: 1.52.0   # CI only; the site and the Node tests use no npm packages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ env.PLAYWRIGHT_VERSION }}
+      - name: Install Playwright (pinned) and browsers
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" --no-save --no-package-lock "playwright@$PLAYWRIGHT_VERSION"
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium firefox webkit
+      - name: Serve the repository
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 >/dev/null 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/bikobase/ >/dev/null && exit 0; sleep 1; done; exit 1
+      - name: Load the site in each browser
+        run: |
+          node bikobase/_dev/ci/browser-smoke.mjs --playwright "$RUNNER_TEMP/pw/node_modules/playwright/index.mjs" \
+            --base http://127.0.0.1:8000/bikobase/ --out "$RUNNER_TEMP/browsers.md"
+      - name: Report
+        if: always()
+        run: test -f "$RUNNER_TEMP/browsers.md" && cat "$RUNNER_TEMP/browsers.md" >> "$GITHUB_STEP_SUMMARY" || true
 
   # The accessibility job (axe-core at desktop and 375 px) is added by tasks.md T072.

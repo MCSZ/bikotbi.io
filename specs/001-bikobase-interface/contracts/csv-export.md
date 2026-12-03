@@ -32,6 +32,16 @@ Applies to the results table, the CQ3 table and the CQ1/CQ2 answers.
 | *one column per active injury-parameter filter* | the recorded value(s), headed by the property label (or IRI); `not recorded` if none |
 | HermiT difference | `yes` if any value in the row is listed in `bikobase/data/known-differences.json`, else empty |
 
+## Competency-question answers
+
+Each CQ answer has its own export; every file ends with the `HermiT difference` column.
+
+| Answer | Columns |
+|---|---|
+| CQ1 | Skull integrity, Damage pattern, Model, Model IRI, Studies, HermiT difference (one row per model per cell, then the "one dimension only" and "not classified" models) |
+| CQ2 | Function, Assessment, Assessment IRI, Measures, Studies, HermiT difference |
+| CQ3 | Group, Model, Model IRI, Skull integrity, Damage pattern, Biomechanical mechanism, HermiT difference (rows in screen order) |
+
 ## File name
 
 `bikobase_<view>_BIKO-<version>_<YYYY-MM-DD>.csv`, for example

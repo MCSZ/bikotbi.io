@@ -98,23 +98,11 @@ export function importSite(relPath) {
  * Pass { definitions } to use other query definitions (default: bikobase/queries/definitions.json).
  */
 export async function buildPipeline(ttlText, { definitions } = {}) {
-  const [{ parseTurtle }, { Graph, Reasoner }, { buildIndex }, { CONFIG }, queries] = await Promise.all([
-    importSite('turtle.js'),
-    importSite('reasoner.js'),
-    importSite('kb-index.js'),
-    importSite('config.js'),
-    importSite('queries.js'),
-  ]);
+  // The same pipeline the Web Worker runs (bikobase/js/pipeline.js).
+  const [{ runPipeline }, { CONFIG }] = await Promise.all([importSite('pipeline.js'), importSite('config.js')]);
   const defs = definitions ?? JSON.parse(await readFile(PATHS.definitions, 'utf8'));
-  const { triples } = parseTurtle(ttlText);
-  const graph = new Graph(triples);
-  const reasoner = new Reasoner(graph);
-  queries.prepareQueries(reasoner, defs);
-  reasoner.saturate();
-  const index = buildIndex({ graph, reasoner, config: CONFIG });
-  const answers = queries.answerQueries({ reasoner, index, definitions: defs, config: CONFIG });
-  index.useCases = Object.keys(answers.useCases);
-  return { triples, graph, reasoner, index, answers, definitions: defs };
+  const result = runPipeline({ sources: [{ path: 'test data', text: ttlText }], definitions: defs, config: CONFIG });
+  return { ...result, definitions: defs };
 }
 
 /** buildPipeline on the frozen snapshot. */

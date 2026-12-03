@@ -4,6 +4,8 @@
 import { parseState, serializeState, findStale } from './state.js';
 import { createKnownDifferences } from './known-differences.js';
 import * as msg from './views/messages.js';
+import { renderHome, afterHome } from './views/home.js';
+import { renderResults } from './views/results.js';
 
 const views = new Map();
 /** Register a view renderer: render({ state, data, navigate }) -> HTML string. */
@@ -30,7 +32,12 @@ function render() {
   const target = $('#view');
   target.innerHTML = view ? view.render({ state, data, navigate }) : '';
   if (view?.afterRender) view.afterRender({ state, data, navigate, root: target });
+  const h1 = target.querySelector('h1');
+  document.title = state.view === 'home' || !h1 ? 'BIKObase: Brain Injury Knowledge Ontology knowledgebase' : `${h1.textContent} · BIKObase`;
 }
+
+registerView('home', renderHome, afterHome);
+registerView('results', renderResults);
 
 // Same-page links (?…) are handled without reloading the data.
 document.addEventListener('click', (e) => {
