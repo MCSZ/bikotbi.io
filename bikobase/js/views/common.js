@@ -1,10 +1,10 @@
 /* Shared pieces for views (pure functions returning HTML strings). */
 import { esc } from './messages.js';
 import { CONFIG } from '../config.js';
-import { NOT_CLASSIFIED, NOT_RECORDED, CONFLICTING, labelOf } from '../kb-index.js';
+import { NOT_CLASSIFIED, NOT_RECORDED, NOT_YET_RECORDED, CONFLICTING, labelOf } from '../kb-index.js';
 import { termParam } from '../state.js';
 
-export { esc, NOT_CLASSIFIED, NOT_RECORDED, CONFLICTING };
+export { esc, NOT_CLASSIFIED, NOT_RECORDED, NOT_YET_RECORDED, CONFLICTING };
 
 /** Address of the study list for a term (FR-005). */
 export const termHref = (iri) => `?view=results&term=${encodeURIComponent(termParam(iri))}`;

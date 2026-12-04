@@ -23,7 +23,7 @@ Applies to the results table, the CQ3 table and the CQ1/CQ2 answers.
 | Citation | in-text citation |
 | PMID | as recorded |
 | DOI | as recorded |
-| Model | most specific model class labels |
+| Model | as on screen: recorded model term labels and the model text as reported, then each inferred model not recorded, prefixed `inferred: ` |
 | Skull integrity | inferred value |
 | Damage pattern | inferred value |
 | Species | labels |

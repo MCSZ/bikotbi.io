@@ -35,3 +35,8 @@ export function studiesForTerm(index, iri) {
 export function studyCountForTerm(index, iri) {
   return termMap(index).get(iri)?.size ?? 0;
 }
+
+/** True if the study is listed under the term (asserted or inferred). */
+export function studyHasTerm(index, studyIri, termIri) {
+  return termMap(index).get(termIri)?.has(studyIri) ?? false;
+}

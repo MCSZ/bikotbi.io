@@ -155,6 +155,49 @@ tbody th { font-weight: 400; }
 .inferred-values { display: block; margin-top: 0.2rem; }
 .kind { color: var(--ink-2); font-size: 0.85rem; }
 
+/* results: search, Refine, export */
+.search-form--results { margin: 0.75rem 0 1rem; max-width: none; }
+.results-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin: 0.75rem 0; }
+.results-bar .result-count { margin: 0; }
+.active-filters { background: var(--blue-tint); border-radius: var(--radius); padding: 0.5rem 0.75rem; font-size: 0.95rem; }
+.excluded { color: var(--warn); background: var(--warn-bg); border-radius: var(--radius); padding: 0.35rem 0.75rem; font-size: 0.9rem; }
+.refine-panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.75rem 1rem 1rem; margin: 0.5rem 0 1rem; }
+.refine-groups { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.refine-group { border: 1px solid var(--line); border-radius: var(--radius); margin: 0; padding: 0.4rem 0.75rem 0.6rem; min-width: 0; }
+.refine-group legend { font-family: var(--font-head); font-weight: 700; font-size: 0.9rem; padding: 0 0.25rem; }
+.refine-group .options { max-height: 14rem; overflow-y: auto; }
+.option { display: flex; gap: 0.4rem; align-items: baseline; padding: 0.1rem 0; }
+.option input { flex: none; }
+.refine-params { margin-top: 0.75rem; }
+.params { display: grid; gap: 0.4rem 1rem; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); }
+.param { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+.param-label { flex: 1 1 100%; font-size: 0.9rem; }
+.param input[type="number"], .param select { font: inherit; width: 7.5rem; padding: 0.25rem 0.4rem; border: 1px solid var(--line); border-radius: 4px; background: var(--card); color: var(--ink); }
+.param select { width: auto; max-width: 100%; }
+.not-yet { margin-top: 0.75rem; font-size: 0.9rem; color: var(--ink-2); }
+.not-yet ul { margin: 0.25rem 0 0; padding-left: 1.2rem; columns: 2 14rem; }
+.refine-actions { margin-top: 0.75rem; display: flex; gap: 1rem; align-items: center; }
+.export { display: flex; flex-wrap: wrap; align-items: end; gap: 0.5rem 0.75rem; margin: 0.5rem 0; }
+.share { display: flex; flex-direction: column; flex: 1 1 18rem; font-size: 0.85rem; color: var(--ink-2); }
+.share input { font: 0.85rem/1.4 ui-monospace, Menlo, monospace; padding: 0.35rem 0.5rem; border: 1px solid var(--line); border-radius: 4px; color: var(--ink); background: var(--bg); }
+.matched-terms { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.25rem 1rem 0.75rem; margin: 0.75rem 0; }
+.matched-terms h2 { font-size: 1.05rem; margin: 0.6rem 0 0.4rem; }
+.matched-terms ul { margin: 0.25rem 0; padding-left: 1.2rem; }
+.tag--match { color: var(--blue-dark); background: var(--blue-tint); font-weight: 400; white-space: nowrap; }
+.open-study { font-weight: 700; }
+
+/* study panel */
+.study-panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(40rem, 100%); overflow-y: auto; background: var(--card); border-left: 1px solid var(--line); box-shadow: -8px 0 24px rgba(29, 39, 51, 0.18); padding: 0 1.25rem 2rem; z-index: 20; outline: none; }
+.panel-head { position: sticky; top: 0; background: var(--card); display: flex; gap: 1rem; align-items: center; justify-content: space-between; padding: 1rem 0 0.75rem; border-bottom: 1px solid var(--line); }
+.panel-head h2 { margin: 0; font-size: 1.25rem; }
+.panel-section h3 { font-size: 1rem; margin: 1.25rem 0 0.25rem; }
+.panel-section dl { margin: 0; display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: 0.3rem 0.9rem; }
+.panel-section dt { grid-column: 1; color: var(--ink-2); font-size: 0.9rem; overflow-wrap: anywhere; }
+.panel-section dd { grid-column: 2; margin: 0; overflow-wrap: anywhere; }
+.note-inline { color: var(--ink-2); font-size: 0.9rem; }
+.axioms-title { margin: 0.4rem 0 0.1rem; font-size: 0.85rem; color: var(--ink-2); }
+.axioms { margin: 0; padding-left: 1.2rem; font-size: 0.85rem; }
+
 @media (max-width: 375px), (max-width: 30rem) {
   .site-title { font-size: 1.75rem; }
   main { padding: 0.75rem; }
@@ -162,4 +205,8 @@ tbody th { font-weight: 400; }
   .cq-toggle { padding: 0.8rem; }
   .cq-answer { padding: 0 0.8rem 0.8rem; }
   th, td { padding: 0.4rem 0.5rem; }
+  .study-panel { padding: 0 0.9rem 1.5rem; }
+  .panel-section dl { grid-template-columns: 1fr; }
+  .panel-section dt, .panel-section dd { grid-column: 1; }
+  .panel-section dt { margin-top: 0.4rem; }
 }

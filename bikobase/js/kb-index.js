@@ -54,10 +54,21 @@ export function buildIndex({ graph, reasoner, config, files = [] }) {
     if (typeof t.o === 'object' && !t.s.startsWith('_:') && !(t.s in labels)) labels[t.s] = t.o.v;
   }
   const label = (iri) => labels[iri] ?? iri;
-  const termTypes = new Set([OWL + 'Class', OWL + 'ObjectProperty', OWL + 'DatatypeProperty', OWL + 'AnnotationProperty', OWL + 'NamedIndividual']);
+  const termTypes = {
+    [OWL + 'Class']: 'class', [OWL + 'ObjectProperty']: 'object property', [OWL + 'DatatypeProperty']: 'data property',
+    [OWL + 'AnnotationProperty']: 'annotation property', [OWL + 'NamedIndividual']: 'individual',
+  };
+  const OIO = 'http://www.geneontology.org/formats/oboInOwl#';
+  const SYNONYMS = [['hasExactSynonym', 'exact synonym'], ['hasRelatedSynonym', 'related synonym'], ['hasBroadSynonym', 'broad synonym'], ['hasNarrowSynonym', 'narrow synonym']];
   const terms = {};
   for (const t of graph.byP(RDF + 'type')) {
-    if (termTypes.has(t.o) && !t.s.startsWith('_:') && !terms[t.s]) terms[t.s] = { iri: t.s, id: localId(t.s), label: label(t.s) };
+    const kind = termTypes[t.o];
+    if (!kind || t.s.startsWith('_:')) continue;
+    if (terms[t.s]) { if (kind === 'class') terms[t.s].kind = 'class'; continue; } // a class wins over a pun
+    terms[t.s] = {
+      iri: t.s, id: localId(t.s), label: label(t.s), kind,
+      synonyms: SYNONYMS.flatMap(([p, type]) => lits(t.s, OIO + p).map((value) => ({ type, value }))),
+    };
   }
 
   const isNamed = (c) => !c.startsWith('#') && !c.startsWith(IND) && !c.startsWith('_:') && c !== reasoner.THING;
@@ -131,7 +142,7 @@ export function buildIndex({ graph, reasoner, config, files = [] }) {
     for (const [subject, on] of [[iri, 'study'], ...injury.map((x) => [x, 'injury'])]) {
       for (const [p, os] of (graph.sp.get(subject) || [])) {
         if (usedForFields.has(p) || paramIris.has(p)) continue;
-        for (const o of os) if (typeof o === 'object') s.otherMetadata.push({ property: p, label: label(p), value: o.v, on });
+        for (const o of os) if (typeof o === 'object') s.otherMetadata.push({ property: p, label: label(p), value: o.v, on, subject });
       }
     }
 
@@ -140,6 +151,11 @@ export function buildIndex({ graph, reasoner, config, files = [] }) {
     s.damagePattern = mergeDims(injury.map((inj) => dimension(IND + inj, I.focal, I.diffuse)));
     // inferred models: most specific model classes the injury is an instance of
     s.models = mostSpecific([...new Set(injury.flatMap((inj) => [...reasoner.typesOf(inj)].filter(isModelClass)))]).sort();
+    s.modelExplanations = {};
+    for (const m of s.models) {
+      const inj = injury.find((x) => reasoner.typesOf(x).has(m));
+      s.modelExplanations[m] = explain(reasoner, { sub: [IND + inj, m] }, label);
+    }
 
     // inferred: functions measured, through isAboutAssessment individuals only. (hasAssessment
     // points at a class IRI used as an individual; OWL gives that individual none of the class's
@@ -208,11 +224,16 @@ export function buildIndex({ graph, reasoner, config, files = [] }) {
   const injuryParameters = [...paramIris].sort().map((p) => {
     const recordedCount = injuries.filter((inj) => lits(inj, p).length > 0).length;
     const values = paramValues.get(p);
+    const valueKind = values.length && values.every(isNumeric) ? 'number' : 'string';
+    const nums = valueKind === 'number' ? values.map(Number) : [];
     return {
       iri: p,
       id: localId(p),
       label: label(p),
-      valueKind: values.length && values.every(isNumeric) ? 'number' : 'string',
+      valueKind,
+      values: valueKind === 'string' ? [...new Set(values)].sort() : [],
+      min: nums.length ? nums.reduce((a, b) => Math.min(a, b)) : null,
+      max: nums.length ? nums.reduce((a, b) => Math.max(a, b)) : null,
       recordedCount,
       status: recordedCount > 0 ? 'recorded' : NOT_YET_RECORDED,
     };
@@ -232,9 +253,22 @@ export function buildIndex({ graph, reasoner, config, files = [] }) {
     licence: config.licence.data,
   };
 
+  // ---- filter values for Refine (FR-008, contracts/url-state.md), all from the data ----
+  const union = (f) => [...new Set(studies.flatMap(f))].sort();
+  const facets = {
+    model: models.map((m) => m.iri),
+    // every assessment the data records (hasAssessment values and the types of assessment records)
+    test: union((s) => [...s.assessments.tests, ...s.assessments.individuals.flatMap((a) => a.types)]).filter(isNamed),
+    fn: union((s) => s.functionsMeasured.values).filter((f) => f !== I.nervousSystemFunction),
+    species: union((s) => s.species),
+    strain: union((s) => s.strain.map((x) => x.recorded)),
+    sex: union((s) => s.sex),
+  };
+
   return {
     release,
     labels,
+    facets,
     terms,
     studies,
     models,

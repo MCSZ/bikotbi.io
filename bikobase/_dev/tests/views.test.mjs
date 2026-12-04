@@ -219,3 +219,152 @@ test('study rows show "not recorded" / "not classified" instead of blanks, and i
   const irow = html.split(`data-study="${inferred.study.id}"`)[1].split('</tr>')[0];
   assert.match(irow, /inferred/);
 });
+
+// ---------------------------------------------------------------- US2: results, Refine, panel (T048)
+
+const { serializeState, termParam } = await importSite('state.js');
+const { studyPanel } = await importSite('views/study.js');
+const { NOT_RECORDED, NOT_YET_RECORDED } = await importSite('kb-index.js');
+const { CONFIG } = await importSite('config.js');
+const results = (search, d = data) => renderResults({ state: parseState(search), data: d });
+const rowIds = (html) => [...html.matchAll(/<tr data-study="([^"]+)"/g)].map((m) => m[1]);
+const byId = new Map(index.studies.map((s) => [s.id, s]));
+const inTerm = (iri) => new Set(studiesForTerm(index, iri).map((r) => localId(r.iri)));
+
+test('filters are hidden until Refine is selected (FR-011)', () => {
+  const closed = results('?view=results&uc=uc1');
+  assert.doesNotMatch(closed, /id="refine-panel"/);
+  assert.match(closed, /<a[^>]*class="[^"]*refine-toggle[^"]*"[^>]*aria-expanded="false"/);
+  const open = results('?view=results&uc=uc1&refine=1');
+  assert.match(open, /id="refine-panel"/);
+  assert.match(open, /<a[^>]*class="[^"]*refine-toggle[^"]*"[^>]*aria-expanded="true"/);
+});
+
+test('every dimension filter round-trips through the address and filters the rows', () => {
+  const pick = {
+    skull: () => ['closed', (s) => s.skullIntegrity.values.includes(CONFIG.iri.closedHead)],
+    pattern: () => ['nc', (s) => s.damagePattern.status === 'not classified'],
+    strain: () => { const v = index.studies.find((s) => s.strain.length).strain[0].recorded; return [v, (s) => s.strain.some((x) => x.recorded === v)]; },
+    sex: () => { const v = index.studies.find((s) => s.sex.length).sex[0]; return [v, (s) => inTerm(v).has(s.id)]; },
+    species: () => { const v = index.studies.find((s) => s.species.length).species[0]; return [v, (s) => inTerm(v).has(s.id)]; },
+    model: () => { const v = index.models.find((m) => m.studyCount).iri; return [v, (s) => inTerm(v).has(s.id)]; },
+    test: () => { const v = index.studies.find((s) => s.assessments.tests.length).assessments.tests[0]; return [v, (s) => inTerm(v).has(s.id)]; },
+    fn: () => { const v = index.studies.find((s) => s.functionsMeasured.values.length).functionsMeasured.mostSpecific[0]; return [v, (s) => inTerm(v).has(s.id)]; },
+  };
+  for (const [key, f] of Object.entries(pick)) {
+    const [value, holds] = f();
+    const plain = ['skull', 'pattern', 'strain'].includes(key);
+    const address = `?view=results&uc=uc2&${key}=${encodeURIComponent(plain ? value : termParam(value))}&refine=1`;
+    assert.equal(serializeState(parseState(address)), address, `${key} round-trips`);
+    const html = results(address);
+    const ids = rowIds(html);
+    const expected = index.studies.filter(holds).map((s) => s.id);
+    assert.deepEqual(ids.sort(), expected.sort(), `${key}=${value}`);
+    assert.ok(ids.length > 0, `${key} has matching studies`);
+    const box = new RegExp(`<input type="checkbox" name="${key}" value="${(plain ? value : termParam(value)).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*checked`);
+    assert.match(unesc(html), box, `${key} checkbox is checked`);
+  }
+});
+
+test('within a dimension values combine with "or", across dimensions with "and"', () => {
+  const either = rowIds(results('?view=results&uc=uc2&skull=closed,open')).length;
+  const closed = rowIds(results('?view=results&uc=uc2&skull=closed')).length;
+  const open = rowIds(results('?view=results&uc=uc2&skull=open')).length;
+  assert.equal(either, closed + open - index.studies.filter((s) => s.skullIntegrity.status === 'conflicting').length);
+  const both = rowIds(results('?view=results&uc=uc2&skull=closed&pattern=diffuse'));
+  for (const id of both) assert.ok(byId.get(id).skullIntegrity.values.includes(CONFIG.iri.closedHead) && byId.get(id).damagePattern.values.includes(CONFIG.iri.diffuse));
+});
+
+test('UC2 Refine lists recorded injury parameters with inputs, and the rest as "not yet recorded in BIKObase" (FR-008)', () => {
+  const html = unesc(results('?view=results&uc=uc2&refine=1'));
+  for (const p of index.injuryParameters) {
+    if (p.status === 'recorded') {
+      if (p.valueKind === 'number') {
+        assert.match(html, new RegExp(`name="p\\.${p.id}\\.min"`), `${p.label} min`);
+        assert.match(html, new RegExp(`name="p\\.${p.id}\\.max"`), `${p.label} max`);
+      } else {
+        assert.match(html, new RegExp(`<select[^>]*name="p\\.${p.id}"`), `${p.label} values`);
+      }
+      assert.ok(html.includes(`${p.label}`) && html.includes(`(${p.recordedCount})`), `${p.label} count`);
+    }
+  }
+  const nyr = html.split('data-part="not-yet-recorded"')[1] ?? '';
+  assert.ok(nyr.includes(NOT_YET_RECORDED) || html.includes(NOT_YET_RECORDED));
+  for (const p of index.injuryParameters.filter((x) => x.status !== 'recorded')) assert.ok(nyr.includes(p.label), `${p.label} listed as not yet recorded`);
+});
+
+test('a parameter filter keeps studies with a recorded value in range; the others are counted as "not recorded"', () => {
+  const p = index.injuryParameters.find((x) => x.status === 'recorded' && x.valueKind === 'number');
+  const values = index.studies.flatMap((s) => (s.injuryParameters[p.iri] ?? []).map(Number)).sort((a, b) => a - b);
+  const lo = values[0]; const hi = values[Math.floor(values.length / 2)];
+  const address = `?view=results&uc=uc2&p.${p.id}=${lo}..${hi}`;
+  assert.equal(serializeState(parseState(address)), address);
+  const html = results(address);
+  const expected = index.studies.filter((s) => (s.injuryParameters[p.iri] ?? []).some((v) => Number(v) >= lo && Number(v) <= hi)).map((s) => s.id);
+  assert.deepEqual(rowIds(html).sort(), expected.sort());
+  const missing = index.studies.filter((s) => !(s.injuryParameters[p.iri] ?? []).length).length;
+  assert.match(unesc(html), new RegExp(`${missing} stud(y|ies) excluded[^<]*${p.label.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}[^<]*${NOT_RECORDED}`));
+  // open-ended ranges
+  assert.deepEqual(rowIds(results(`?view=results&uc=uc2&p.${p.id}=..${lo}`)).sort(),
+    index.studies.filter((s) => (s.injuryParameters[p.iri] ?? []).some((v) => Number(v) <= lo)).map((s) => s.id).sort());
+});
+
+test('search results list the matching terms, a Match column, the CSV button and the shareable address', () => {
+  const html = results('?view=results&q=memory');
+  assert.match(html, /data-part="matched-terms"/);
+  assert.match(html, /<th scope="col"[^>]*>Match<\/th>/);
+  assert.match(html, /data-csv="results"/);
+  assert.match(html, /id="share-url"/);
+  const empty = results('?view=results&q=zzqx-not-in-the-data&skull=closed');
+  assert.match(empty, /No studies match/);
+  assert.ok(hrefs(empty).includes('?view=results&q=zzqx-not-in-the-data'), 'clear filters keeps the query');
+});
+
+test('rows open the study panel through the address (study=)', () => {
+  const html = results('?view=results&uc=uc1');
+  const s = byId.get(rowIds(html)[0]);
+  assert.ok(hrefs(html).includes(`?view=results&uc=uc1&study=${s.id}`));
+  const open = results(`?view=results&uc=uc1&study=${s.id}`);
+  assert.match(open, /<aside[^>]*class="study-panel"[^>]*role="dialog"[^>]*aria-labelledby="study-title"/);
+  assert.ok(hrefs(open).includes('?view=results&uc=uc1'), 'close link drops study=');
+});
+
+test('study panel: recorded metadata, an explanation for every inferred value, PubMed, DOI, catalog ID + link + RRID (FR-013)', () => {
+  const s = index.studies.find((x) => x.skullIntegrity.values.length && x.functionsMeasured.values.length && x.doi.length && x.modelCatalogId.length);
+  const html = unesc(results(`?view=results&uc=uc2&study=${s.id}`));
+  assert.ok(html.includes(s.iri));
+  for (const field of [s.skullIntegrity, s.damagePattern, s.functionsMeasured]) {
+    for (const v of field.values) for (const step of field.explanations[v].steps) assert.ok(html.includes(step.text), step.text);
+  }
+  for (const m of s.models) for (const step of s.modelExplanations[m].steps) assert.ok(html.includes(step.text));
+  assert.ok(hrefs(html).includes(`https://pubmed.ncbi.nlm.nih.gov/${s.pmid[0].replace(/\D/g, '')}/`));
+  assert.ok(hrefs(html).some((h) => h.startsWith('https://doi.org/')));
+  assert.ok(html.includes(s.modelCatalogId[0]));
+  assert.ok(hrefs(html).includes(CONFIG.modelCatalog.url));
+  assert.ok(html.includes('RRID:SCR_024626'));
+  for (const m of s.otherMetadata) assert.ok(html.includes(m.value), `${m.label}: ${m.value}`);
+});
+
+test('missing DOI or catalog ID read "not recorded", with no broken link', () => {
+  const noDoi = index.studies.find((x) => !x.doi.length);
+  const p = studyPanel(noDoi, data);
+  const doi = p.sections.flatMap((x) => x.fields).find((f) => f.key === 'doi');
+  assert.equal(doi.values.length, 0);
+  assert.equal(doi.empty, NOT_RECORDED);
+  const html = results(`?view=results&uc=uc2&study=${noDoi.id}`);
+  assert.ok(!hrefs(html).some((h) => h.startsWith('https://doi.org/')));
+  const noCat = index.studies.find((x) => !x.modelCatalogId.length);
+  const cat = studyPanel(noCat, data).sections.flatMap((x) => x.fields).find((f) => f.key === 'modelCatalogId');
+  assert.equal(cat.empty, NOT_RECORDED);
+});
+
+test('"differs from HermiT" markers appear in the table and the panel for listed values (FR-022)', () => {
+  const s = index.studies.find((x) => x.skullIntegrity.values.length);
+  const marked = dataWith([{ path: `studies.${s.id}.skull`, site: [], hermit: [], reason: 'test entry' }]);
+  const html = results(`?view=results&uc=uc2&study=${s.id}`, marked);
+  const row = html.split(`<tr data-study="${s.id}"`)[1].split('</tr>')[0];
+  assert.match(row, /class="hermit-diff" href="\?view=about#difference-1"/);
+  const panel = html.split('class="study-panel"')[1];
+  assert.match(panel, /class="hermit-diff" href="\?view=about#difference-1"/);
+  assert.doesNotMatch(results(`?view=results&uc=uc2&study=${s.id}`), /hermit-diff/);
+});

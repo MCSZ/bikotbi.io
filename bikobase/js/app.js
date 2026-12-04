@@ -5,7 +5,7 @@ import { parseState, serializeState, findStale } from './state.js';
 import { createKnownDifferences } from './known-differences.js';
 import * as msg from './views/messages.js';
 import { renderHome, afterHome } from './views/home.js';
-import { renderResults } from './views/results.js';
+import { renderResults, afterResults } from './views/results.js';
 
 const views = new Map();
 /** Register a view renderer: render({ state, data, navigate }) -> HTML string. */
@@ -37,7 +37,7 @@ function render() {
 }
 
 registerView('home', renderHome, afterHome);
-registerView('results', renderResults);
+registerView('results', renderResults, afterResults);
 
 // Same-page links (?…) are handled without reloading the data.
 document.addEventListener('click', (e) => {
