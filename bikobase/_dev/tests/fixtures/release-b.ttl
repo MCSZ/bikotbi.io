@@ -1,0 +1,82 @@
+# Fixture: mini BIKO + BIKObase release "B" (data-swap test, SC-008). Axioms only; expected
+# results come from HermiT via the bikobase-snapshot workflow.
+@prefix : <https://www.bikotbi.org/ontology/> .
+@prefix fx: <http://example.org/fx#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://www.bikotbi.org/ontology/> rdf:type owl:Ontology ;
+    owl:versionIRI <https://www.bikotbi.org/ontology/releases/fixture-b/> ;
+    owl:versionInfo "fixture-B" .
+
+# Properties
+:BIKO_01191 a owl:ObjectProperty ; rdfs:label "isAboutModel" .
+:BIKO_01192 a owl:ObjectProperty ; rdfs:label "isAboutAssessment" .
+:BIKO_000019 a owl:ObjectProperty ; rdfs:label "isMeasurementOf" .
+:BIKO_001274 a owl:ObjectProperty ; rdfs:label "specifiesBiomechanicalFeature" .
+fx:skull a owl:ObjectProperty ; rdfs:label "fixture skull property" .
+fx:extent a owl:ObjectProperty ; rdfs:label "fixture extent property" .
+:BIKO_00551 a owl:DatatypeProperty ; rdfs:label "hasPMID" .
+:BIKO_00785 a owl:DatatypeProperty ; rdfs:label "hasTBIparameter" .
+fx:velocity a owl:DatatypeProperty ; rdfs:subPropertyOf :BIKO_00785 ; rdfs:label "fixture velocity" .
+fx:depth a owl:DatatypeProperty ; rdfs:subPropertyOf :BIKO_00785 ; rdfs:label "fixture depth" .
+
+# Classes
+:BIKO_01010 a owl:Class ; rdfs:label "Preclinical TBI study" .
+:BIKO_000028 a owl:Class ; rdfs:label "Preclinical traumatic brain injury model" .
+fx:Intact a owl:Class ; rdfs:label "fixture intact skull" .
+fx:Opened a owl:Class ; rdfs:label "fixture opened skull" .
+fx:Wide a owl:Class ; rdfs:label "fixture widespread damage" .
+fx:Local a owl:Class ; rdfs:label "fixture localised damage" .
+:BIKO_00783 a owl:Class ; rdfs:label "Closed head injury model" ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :BIKO_000028 [ a owl:Restriction ; owl:onProperty fx:skull ; owl:someValuesFrom fx:Intact ] ) ] .
+:BIKO_01073 a owl:Class ; rdfs:label "Open head injury model" ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :BIKO_000028 [ a owl:Restriction ; owl:onProperty fx:skull ; owl:someValuesFrom fx:Opened ] ) ] .
+:BIKO_01102 a owl:Class ; rdfs:label "Diffuse brain injury model" ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :BIKO_000028 [ a owl:Restriction ; owl:onProperty fx:extent ; owl:someValuesFrom fx:Wide ] ) ] .
+:BIKO_01101 a owl:Class ; rdfs:label "Focal brain injury model" ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :BIKO_000028 [ a owl:Restriction ; owl:onProperty fx:extent ; owl:someValuesFrom fx:Local ] ) ] .
+:BIKO_01066 a owl:Class ; rdfs:label "Biomechanical feature" .
+fx:Acceleration a owl:Class ; rdfs:subClassOf :BIKO_01066 ; rdfs:label "fixture acceleration" .
+fx:Impact a owl:Class ; rdfs:subClassOf :BIKO_01066 ; rdfs:label "fixture impact" .
+fx:WeightDrop a owl:Class ; rdfs:label "fixture weight-drop model" ;
+    rdfs:subClassOf :BIKO_000028 ,
+        [ a owl:Restriction ; owl:onProperty fx:skull ; owl:someValuesFrom fx:Intact ] ,
+        [ a owl:Restriction ; owl:onProperty fx:extent ; owl:someValuesFrom fx:Wide ] ,
+        [ a owl:Restriction ; owl:onProperty :BIKO_001274 ; owl:someValuesFrom fx:Acceleration ] .
+fx:Cortical a owl:Class ; rdfs:label "fixture cortical impact model" ;
+    rdfs:subClassOf :BIKO_000028 ,
+        [ a owl:Restriction ; owl:onProperty fx:skull ; owl:someValuesFrom fx:Opened ] ,
+        [ a owl:Restriction ; owl:onProperty fx:extent ; owl:someValuesFrom fx:Local ] ,
+        [ a owl:Restriction ; owl:onProperty :BIKO_001274 ; owl:someValuesFrom fx:Impact ] .
+fx:Unplaced a owl:Class ; rdfs:subClassOf :BIKO_000028 ; rdfs:label "fixture unclassifiable model" .
+:BIKO_01007 a owl:Class ; rdfs:label "Nervous System Function" .
+:BIKO_00543 a owl:Class ; rdfs:subClassOf :BIKO_01007 ; rdfs:label "Memory" .
+:BIKO_00546 a owl:Class ; rdfs:subClassOf :BIKO_01007 ; rdfs:label "Motor function" .
+:BIKO_00594 a owl:Class ; rdfs:label "Behavioral test" .
+fx:Maze a owl:Class ; rdfs:label "fixture maze test" ;
+    rdfs:subClassOf :BIKO_00594 , [ a owl:Restriction ; owl:onProperty :BIKO_000019 ; owl:someValuesFrom :BIKO_00543 ] .
+fx:Beam a owl:Class ; rdfs:label "fixture beam test" ;
+    rdfs:subClassOf :BIKO_00594 , [ a owl:Restriction ; owl:onProperty :BIKO_000019 ; owl:someValuesFrom :BIKO_00546 ] .
+
+# Studies
+:BIKOkb_000001 a owl:NamedIndividual , :BIKO_01010 ; :BIKO_01191 :BIKOkb_000001_injury ;
+    :BIKO_01192 :BIKOkb_000001_assessment1 ; :BIKO_00551 "PMID:1" .
+:BIKOkb_000001_injury a owl:NamedIndividual , fx:WeightDrop ; fx:velocity 2.5 ; fx:depth 1.0 .
+:BIKOkb_000001_assessment1 a owl:NamedIndividual , fx:Maze .
+
+:BIKOkb_000002 a owl:NamedIndividual , :BIKO_01010 ; :BIKO_01191 :BIKOkb_000002_injury ;
+    :BIKO_01192 :BIKOkb_000002_assessment1 ; :BIKO_00551 "PMID:2" .
+:BIKOkb_000002_injury a owl:NamedIndividual , fx:WeightDrop ; fx:velocity 4.0 ; fx:depth 2.0 .
+:BIKOkb_000002_assessment1 a owl:NamedIndividual , fx:Beam .
+
+:BIKOkb_000003 a owl:NamedIndividual , :BIKO_01010 ; :BIKO_01191 :BIKOkb_000003_injury ;
+    :BIKO_00551 "PMID:2" .
+:BIKOkb_000003_injury a owl:NamedIndividual , fx:Unplaced .
+
+:BIKOkb_000004 a owl:NamedIndividual , :BIKO_01010 ; :BIKO_01191 :BIKOkb_000004_injury ;
+    :BIKO_01192 :BIKOkb_000004_assessment1 ; :BIKO_00551 "PMID:4" .
+:BIKOkb_000004_injury a owl:NamedIndividual , fx:WeightDrop .
+:BIKOkb_000004_assessment1 a owl:NamedIndividual , fx:Maze .

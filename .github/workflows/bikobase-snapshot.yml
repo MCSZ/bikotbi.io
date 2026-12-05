@@ -1,0 +1,99 @@
+# Regenerate HermiT's expected results for the frozen test snapshot and the test ontologies, and
+# open a pull request with them (research R7, contracts/hermit-check.md "Snapshot workflow").
+# Started by hand. Ordinary pull-request checks never write these files.
+#
+# TEMPORARY (tasks.md T037): also runs on pushes to bikobase-Interface, because GitHub only offers
+# "Run workflow" for workflows that exist on the default branch. Remove the `push:` block below
+# before merging to main (tasks.md T079). A run triggered by push uses refresh_snapshot=false.
+name: bikobase-snapshot
+
+on:
+  # TEMPORARY: remove before merging to main (tasks.md T079).
+  push:
+    branches: [bikobase-Interface]
+    paths:
+      - 'bikobase/_dev/tests/snapshot/**'
+      - 'bikobase/_dev/tests/fixtures/*.ttl'
+      - 'bikobase/_dev/ci/**'
+      - 'bikobase/js/config.js'
+      - 'bikobase/js/queries.js'
+      - 'bikobase/queries/**'
+      - '.github/workflows/bikobase-snapshot.yml'
+  workflow_dispatch:
+    inputs:
+      refresh_snapshot:
+        description: 'Copy bikobase/data/bikobase.ttl to the test snapshot first'
+        type: boolean
+        default: false
+
+# One run at a time per branch; a newer push replaces a waiting run.
+concurrency:
+  group: bikobase-snapshot-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  ROBOT_VERSION: v1.9.11
+  ROBOT_SHA256: 53cd275c8e4c0dad1fc2c1c34174876795cd7d6b6926e1444adcbb0cb3c7ab26
+  SNAPSHOT: bikobase/_dev/tests/snapshot
+  FIXTURES: bikobase/_dev/tests/fixtures
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Cache ROBOT
+        uses: actions/cache@v4
+        with:
+          path: ~/.robot
+          key: robot-${{ env.ROBOT_VERSION }}-${{ env.ROBOT_SHA256 }}
+      - name: Keep the previous expected results for the summary
+        run: cp "$SNAPSHOT/expected-hermit.json" "$RUNNER_TEMP/previous.json" 2>/dev/null || true
+      - name: Refresh the snapshot from the live data
+        if: ${{ inputs.refresh_snapshot }}
+        run: cp bikobase/data/bikobase.ttl "$SNAPSHOT/bikobase.ttl"
+      - name: HermiT results for the snapshot
+        run: bikobase/_dev/ci/hermit.sh "$SNAPSHOT/bikobase.ttl" "$SNAPSHOT/expected-hermit.json"
+      - name: HermiT results for each test ontology
+        run: |
+          mkdir -p "$FIXTURES/expected-hermit"
+          for f in "$FIXTURES"/*.ttl; do
+            name="$(basename "$f" .ttl)"
+            if [[ "$name" == release-* ]]; then
+              bikobase/_dev/ci/hermit.sh --all-entailments --with-results "$f" "$FIXTURES/expected-hermit/$name.json"
+            else
+              bikobase/_dev/ci/hermit.sh --all-entailments "$f" "$FIXTURES/expected-hermit/$name.json"
+            fi
+          done
+      - name: Summary
+        run: node bikobase/_dev/ci/snapshot-summary.mjs "$SNAPSHOT/expected-hermit.json" "$RUNNER_TEMP/previous.json" > "$RUNNER_TEMP/pr-body.md"
+      - name: Open a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch="bikobase-snapshot/$(date -u +%Y%m%d-%H%M%S)"
+          git switch -c "$branch"
+          git add "$SNAPSHOT" "$FIXTURES/expected-hermit"
+          if git diff --cached --quiet; then
+            echo "Expected results are unchanged; no pull request needed." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git commit -m "Regenerate HermiT expected results (bikobase-snapshot workflow)"
+          git push origin "$branch"
+          gh pr create --base "$BASE" --head "$branch" \
+            --title "BIKObase: regenerate HermiT expected results" --body-file "$RUNNER_TEMP/pr-body.md"
+          cat "$RUNNER_TEMP/pr-body.md" >> "$GITHUB_STEP_SUMMARY"
